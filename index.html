@@ -8,70 +8,124 @@
       name="description"
       content="Shivanshu Tripathi is a PhD candidate in Electrical and Computer Engineering at UC Riverside, working on agentic AI, physics-informed machine learning, and optimization for power systems."
     />
-    <link rel="canonical" href="https://shivanshutripath.github.io/" />
+    <link rel="canonical" href="https://shivanshutripathi.com/" />
     <meta property="og:title" content="Shivanshu Tripathi" />
     <meta
       property="og:description"
       content="PhD candidate at UC Riverside working on agentic AI and physics-informed machine learning for power systems."
     />
     <meta property="og:type" content="website" />
-    <link rel="icon" href="assets/img/favicon.png?v=6" />
-    <link rel="stylesheet" href="assets/css/style.css?v=8" />
+    <meta property="og:url" content="https://shivanshutripathi.com/" />
+    <meta property="og:image" content="https://shivanshutripathi.com/assets/img/portrait.jpg" />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Shivanshu Tripathi",
+        "url": "https://shivanshutripathi.com/",
+        "image": "https://shivanshutripathi.com/assets/img/portrait.jpg",
+        "jobTitle": "PhD candidate",
+        "affiliation": {
+          "@type": "CollegeOrUniversity",
+          "name": "University of California, Riverside",
+          "url": "https://www.ucr.edu/"
+        },
+        "sameAs": [
+          "https://scholar.google.com/citations?user=dGasatwAAAAJ",
+          "https://github.com/shivanshutripath",
+          "https://www.linkedin.com/in/shivanshu-tripathi-1938351b4s/"
+        ]
+      }
+    </script>
+    <meta name="theme-color" content="#101113" />
+    <link rel="icon" href="assets/img/favicon.png?v=7" />
+    <link
+      rel="preload"
+      href="assets/fonts/geist-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/bodoni-moda-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script src="assets/js/boot.js?v=1"></script>
+    <link rel="stylesheet" href="assets/css/style.css?v=12" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-      <div class="wrap site-header__inner">
-        <a class="brand" href="index.html">Shivanshu Tripathi</a>
-        <nav class="nav" data-nav aria-label="Main">
-          <button
-            class="nav__toggle"
-            type="button"
-            aria-expanded="false"
-            aria-controls="nav-list"
-          >
-            Menu
-          </button>
-          <ul class="nav__list" id="nav-list">
-            <li><a href="index.html" aria-current="page">About</a></li>
-            <li><a href="research.html">Research</a></li>
-            <li><a href="publications.html">Publications</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
+      <div class="shell site-header__inner">
+        <a class="brand" href="index.html"
+          >Shivanshu Tripathi<span class="brand__dot" aria-hidden="true"
+            >.</span
+          ></a
+        >
+        <nav class="nav" aria-label="Main">
+          <a href="index.html" aria-current="page">About</a>
+          <a href="research.html">Research</a>
+          <a href="publications.html">Publications</a>
+          <a href="contact.html">Contact</a>
         </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle hidden>
+          <span class="icon" aria-hidden="true"></span>
+        </button>
       </div>
     </header>
 
     <main id="main">
-      <section class="hero">
-        <div class="wrap">
-          <div class="intro">
+      <section class="shell grid hero">
+        <div class="hero__identity">
+          <div class="portrait-frame">
             <img
               class="portrait"
-              src="assets/img/portrait.jpg?v=6"
+              src="assets/img/portrait.jpg?v=7"
               alt="Portrait of Shivanshu Tripathi"
-              width="120"
-              height="150"
+              width="600"
+              height="750"
             />
-            <h1 class="intro__name">
-              Shivanshu Tripathi
-            </h1>
-            <p class="intro__lines">
-              PhD candidate<br />
-              <a href="https://ece.ucr.edu/"
-                >Department of Electrical and Computer Engineering</a
-              ><br />
-              <a href="https://www.ucr.edu/">University of California, Riverside</a
-              ><br />
-              <em><a href="mailto:strip008@ucr.edu">strip008@ucr.edu</a></em>
-            </p>
           </div>
+          <h1 class="hero__name">
+            <span class="line"><span class="line__in">Shivanshu</span></span>
+            <span class="line"><span class="line__in">Tripathi</span></span>
+          </h1>
+          <nav class="contact-links" aria-label="Email and profiles">
+            <a href="mailto:strip008@ucr.edu"
+              ><span class="icon icon--mail" aria-hidden="true"></span
+              >strip008@ucr.edu</a
+            >
+            <a
+              href="https://scholar.google.com/citations?user=dGasatwAAAAJ&amp;hl=en"
+              ><span class="icon icon--scholar" aria-hidden="true"></span
+              >Scholar</a
+            >
+            <a href="https://github.com/shivanshutripath"
+              ><span class="icon icon--github" aria-hidden="true"></span
+              >GitHub</a
+            >
+            <a href="https://www.linkedin.com/in/shivanshu-tripathi-1938351b4s/"
+              ><span class="icon icon--linkedin" aria-hidden="true"></span
+              >LinkedIn</a
+            >
+          </nav>
+        </div>
 
-          <hr />
+        <div class="hero__copy">
+          <p class="label">PhD candidate</p>
+          <p class="hero__affiliation">
+            <a href="https://ece.ucr.edu/"
+              >Department of Electrical and Computer Engineering</a
+            ><br />
+            <a href="https://www.ucr.edu/">University of California, Riverside</a>
+          </p>
 
-          <div>
-            <p>
+          <div class="hero__bio">
+            <p data-typed>
               I am a PhD candidate in the Department of Electrical and Computer
               Engineering at UC Riverside, advised by
               <a
@@ -89,157 +143,143 @@
             </p>
           </div>
 
-          <div class="quick-links">
-            <a
-              class="btn btn--solid"
-              href="https://scholar.google.com/citations?user=dGasatwAAAAJ&amp;hl=en"
-            >
-              Google Scholar
-            </a>
-            <a class="btn" href="https://github.com/shivanshutripath">
-              GitHub
-            </a>
+          <ul class="lanes" aria-label="Research interests">
+            <li>
+              <a href="research.html#online-optimization">Online optimization</a>
+            </li>
+            <li><a href="research.html#tool-augmented-llms">Agentic AI</a></li>
+            <li>
+              <a href="research.html#synchro-waveform">Physics-informed ML</a>
+            </li>
+            <li><a href="research.html#hybrid-surrogates">Scientific ML</a></li>
+            <li><a href="research.html#event-detection">Smart grids</a></li>
+          </ul>
+
+          <div class="link-row">
+            <a class="arrow-link" href="research.html">View research</a>
+            <a class="arrow-link" href="publications.html">All publications</a>
           </div>
         </div>
       </section>
 
-      <section class="section">
-        <div class="wrap split">
-          <div>
-            <h2>Education</h2>
-            <ul class="cv-list">
-              <li class="cv-item">
-                <div class="cv-item__head">
-                  <img
-                    class="inst-logo"
-                    src="assets/img/logos/ucr.svg"
-                    alt="University of California, Riverside seal"
-                    width="64"
-                    height="64"
-                  />
-                  <div>
-                    <h3>University of California, Riverside</h3>
-                    <p class="cv-item__date">2022 &ndash; 2027</p>
-                  </div>
-                </div>
-                <p class="muted">
-                  Ph.D. and M.S. in Electrical and Computer Engineering.
-                </p>
-              </li>
-              <li class="cv-item">
-                <div class="cv-item__head">
-                  <img
-                    class="inst-logo"
-                    src="assets/img/logos/iitj.svg"
-                    alt="Indian Institute of Technology Jodhpur logo"
-                    width="64"
-                    height="64"
-                    loading="lazy"
-                  />
-                  <div>
-                    <h3>Indian Institute of Technology Jodhpur</h3>
-                    <p class="cv-item__date">2020 &ndash; 2022</p>
-                  </div>
-                </div>
-                <p class="muted">
-                  M.Tech. in Electrical Engineering, Cyber Physical Systems.
-                </p>
-              </li>
-              <li class="cv-item">
-                <div class="cv-item__head">
-                  <img
-                    class="inst-logo"
-                    src="assets/img/logos/nits.png"
-                    alt="National Institute of Technology Srinagar logo"
-                    width="64"
-                    height="64"
-                    loading="lazy"
-                  />
-                  <div>
-                    <h3>National Institute of Technology Srinagar</h3>
-                    <p class="cv-item__date">2016 &ndash; 2020</p>
-                  </div>
-                </div>
-                <p class="muted">B.Tech. in Electrical Engineering.</p>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h2>Experience</h2>
-            <ul class="cv-list">
-              <li class="cv-item">
-                <div class="cv-item__head">
-                  <img
-                    class="inst-logo inst-logo--wide"
-                    src="assets/img/logos/nlr.svg"
-                    alt="National Laboratory of the Rockies logo"
-                    width="128"
-                    height="64"
-                    loading="lazy"
-                  />
-                  <div>
-                    <h3>National Laboratory of the Rockies</h3>
-                    <p class="cv-item__date">Jun &ndash; Sep 2026</p>
-                  </div>
-                </div>
-                <p class="muted">
-                  Graduate research intern with Dr. Fei Ding in Golden, CO,
-                  on foundation models and AI agents for power systems.
-                </p>
-              </li>
-              <li class="cv-item">
-                <div class="cv-item__head">
-                  <img
-                    class="inst-logo inst-logo--wide"
-                    src="assets/img/logos/pnnl.jpg"
-                    alt="Pacific Northwest National Laboratory logo"
-                    width="128"
-                    height="64"
-                    loading="lazy"
-                  />
-                  <div>
-                    <h3>Pacific Northwest National Laboratory</h3>
-                    <p class="cv-item__date">Nov 2025 &ndash; Mar 2026</p>
-                  </div>
-                </div>
-                <p class="muted">
-                  Graduate research intern with Dr. Kaveri Mahapatra in
-                  Richland, WA, developing AI agents for power systems.
-                </p>
-              </li>
-              <li class="cv-item">
-                <div class="cv-item__head">
-                  <img
-                    class="inst-logo inst-logo--wide"
-                    src="assets/img/logos/dot.svg"
-                    alt="Ministry of Communications, Government of India emblem"
-                    width="128"
-                    height="64"
-                    loading="lazy"
-                  />
-                  <div>
-                    <h3>Department of Telecommunications</h3>
-                    <p class="cv-item__date">May &ndash; Aug 2022</p>
-                  </div>
-                </div>
-                <p class="muted">
-                  Research associate, Department of Telecommunications,
-                  Government of India.
-                </p>
-              </li>
-            </ul>
-          </div>
-        </div>
+      <section class="shell grid section" aria-labelledby="education-heading">
+        <h2 class="section__label" id="education-heading">Education</h2>
+        <ul class="section__body cv">
+          <li>
+            <img
+              class="cv__logo"
+              src="assets/img/logos/ucr.svg"
+              alt="University of California, Riverside seal"
+              width="64"
+              height="64"
+            />
+            <div>
+              <h3>University of California, Riverside</h3>
+              <p class="cv__date">2022 &ndash; 2027</p>
+              <p class="cv__text">
+                Ph.D. and M.S. in Electrical and Computer Engineering.
+              </p>
+            </div>
+          </li>
+          <li>
+            <img
+              class="cv__logo"
+              src="assets/img/logos/iitj.svg"
+              alt="Indian Institute of Technology Jodhpur logo"
+              width="64"
+              height="64"
+              loading="lazy"
+            />
+            <div>
+              <h3>Indian Institute of Technology Jodhpur</h3>
+              <p class="cv__date">2020 &ndash; 2022</p>
+              <p class="cv__text">
+                M.Tech. in Electrical Engineering, Cyber Physical Systems.
+              </p>
+            </div>
+          </li>
+          <li>
+            <img
+              class="cv__logo"
+              src="assets/img/logos/nits.png"
+              alt="National Institute of Technology Srinagar logo"
+              width="64"
+              height="64"
+              loading="lazy"
+            />
+            <div>
+              <h3>National Institute of Technology Srinagar</h3>
+              <p class="cv__date">2016 &ndash; 2020</p>
+              <p class="cv__text">B.Tech. in Electrical Engineering.</p>
+            </div>
+          </li>
+        </ul>
       </section>
 
-      <section class="section">
-        <div class="wrap">
-          <div class="section__head">
-            <h2>News</h2>
-          </div>
-          <div class="news-window">
-            <ul class="news">
+      <section class="shell grid section" aria-labelledby="experience-heading">
+        <h2 class="section__label" id="experience-heading">Experience</h2>
+        <ul class="section__body cv">
+          <li>
+            <img
+              class="cv__logo cv__logo--wide"
+              src="assets/img/logos/nlr.svg"
+              alt="National Laboratory of the Rockies logo"
+              width="128"
+              height="64"
+              loading="lazy"
+            />
+            <div>
+              <h3>National Laboratory of the Rockies</h3>
+              <p class="cv__date">Jun &ndash; Sep 2026</p>
+              <p class="cv__text">
+                Graduate research intern with Dr. Fei Ding in Golden, CO, on
+                foundation models and AI agents for power systems.
+              </p>
+            </div>
+          </li>
+          <li>
+            <img
+              class="cv__logo cv__logo--wide"
+              src="assets/img/logos/pnnl.jpg"
+              alt="Pacific Northwest National Laboratory logo"
+              width="128"
+              height="64"
+              loading="lazy"
+            />
+            <div>
+              <h3>Pacific Northwest National Laboratory</h3>
+              <p class="cv__date">Nov 2025 &ndash; Mar 2026</p>
+              <p class="cv__text">
+                Graduate research intern with Dr. Kaveri Mahapatra in Richland,
+                WA, developing AI agents for power systems.
+              </p>
+            </div>
+          </li>
+          <li>
+            <img
+              class="cv__logo cv__logo--wide"
+              src="assets/img/logos/dot.svg"
+              alt="Ministry of Communications, Government of India emblem"
+              width="128"
+              height="64"
+              loading="lazy"
+            />
+            <div>
+              <h3>Department of Telecommunications</h3>
+              <p class="cv__date">May &ndash; Aug 2022</p>
+              <p class="cv__text">
+                Research associate, Department of Telecommunications,
+                Government of India.
+              </p>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section class="shell grid section" aria-labelledby="news-heading">
+        <h2 class="section__label" id="news-heading">News</h2>
+        <div class="section__body">
+          <ul class="rows" data-news-limit="6">
             <li>
               <time datetime="2026-11">Nov 2026</time>
               <p>
@@ -253,11 +293,14 @@
             <li>
               <time datetime="2026-10">Oct 2026</time>
               <p>
-                &ldquo;Hybrid-time PINNs: Discontinuity-Aware Physics-Informed Neural
-Networks for Learning Hybrid Dynamical Systems&rdquo; was
+                &ldquo;Hybrid-time PINNs: Discontinuity-Aware Physics-Informed
+                Neural Networks for Learning Hybrid Dynamical Systems&rdquo; was
                 submitted to <em>IEEE Control Systems Letters</em> (L-CSS)
                 &mdash; see the
-                <a href="https://shivanshutripath.github.io/dapinn-hybrid-surrogates/">project page</a>.
+                <a
+                  href="https://shivanshutripath.github.io/dapinn-hybrid-surrogates/"
+                  >project page</a
+                >.
               </p>
             </li>
             <li>
@@ -384,19 +427,27 @@ Networks for Learning Hybrid Dynamical Systems&rdquo; was
                 >.
               </p>
             </li>
-            </ul>
-          </div>
+          </ul>
         </div>
       </section>
 
-      <section class="section">
-        <div class="wrap">
-          <div class="section__head">
-            <h2>Selected Publications</h2>
-            <a class="link-more" href="publications.html">All publications</a>
-          </div>
-          <ol class="pubs">
-            <li class="pub">
+      <section class="shell section section--stacked" aria-labelledby="selected-heading">
+        <h2 class="section__label" id="selected-heading">
+          Selected Publications
+        </h2>
+        <ol class="works">
+          <li class="work grid">
+            <a class="work__figure" href="cooperative-learning/">
+              <img
+                class="fig fig--photo"
+                src="assets/img/papers/cooperative-learning.webp"
+                alt="Webots disaster-response simulation with ground stations, UAVs, and a charging robot."
+                width="1200"
+                height="630"
+                loading="lazy"
+              />
+            </a>
+            <div class="work__body">
               <h3 class="pub__title">
                 Cooperative Learning of Shared Latent Dynamics for Distributed
                 Online Optimization
@@ -409,13 +460,25 @@ Networks for Learning Hybrid Dynamical Systems&rdquo; was
                 Submitted to the 9th Annual Conference on Learning for Dynamics
                 and Control (L4DC), 2027
               </p>
-              <p class="pub__links">
+              <p class="links">
                 <a href="cooperative-learning/">Project page</a>
                 <a href="cooperative-learning/papers/main.pdf">PDF</a>
                 <a href="cooperative-learning/download/code.zip">Code</a>
               </p>
-            </li>
-            <li class="pub">
+            </div>
+          </li>
+          <li class="work grid">
+            <a class="work__figure" href="https://shivanshutripath.github.io/dapinn-hybrid-surrogates/">
+              <img
+                class="fig fig--diagram"
+                src="assets/img/papers/hybrid-time-pinns.webp"
+                alt="A hybrid execution: smooth flows inside each domain, joined by jumps between domains."
+                width="1200"
+                height="380"
+                loading="lazy"
+              />
+            </a>
+            <div class="work__body">
               <h3 class="pub__title">
                 Hybrid-time PINNs: Discontinuity-Aware Physics-Informed Neural
                 Networks for Learning Hybrid Dynamical Systems
@@ -424,15 +487,30 @@ Networks for Learning Hybrid Dynamical Systems&rdquo; was
                 <span class="me">Shivanshu Tripathi</span>, Maziar Raissi
               </p>
               <p class="pub__venue">2026</p>
-              <p class="pub__links">
-                <a href="https://shivanshutripath.github.io/dapinn-hybrid-surrogates/">Project page</a>
+              <p class="links">
+                <a
+                  href="https://shivanshutripath.github.io/dapinn-hybrid-surrogates/"
+                  >Project page</a
+                >
                 <a
                   href="https://github.com/shivanshutripath/dapinn-hybrid-surrogates"
                   >Code</a
                 >
               </p>
-            </li>
-            <li class="pub">
+            </div>
+          </li>
+          <li class="work grid">
+            <a class="work__figure" href="https://arxiv.org/abs/2605.22251">
+              <img
+                class="fig fig--diagram"
+                src="assets/img/papers/online-optimization-noisy.webp?v=2"
+                alt="Schematic of the three steps: noisy gradients give an estimate of the hidden parameter up to time N, the dynamics are identified, and the forecast returns to the operating point inside a growing error band."
+                width="1200"
+                height="470"
+                loading="lazy"
+              />
+            </a>
+            <div class="work__body">
               <h3 class="pub__title">
                 Online Optimization with Unknown Time-Varying Parameters using
                 Noisy Gradient Measurements
@@ -441,16 +519,26 @@ Networks for Learning Hybrid Dynamical Systems&rdquo; was
                 <span class="me">Shivanshu Tripathi</span>, Fabio Pasqualetti,
                 Maziar Raissi
               </p>
-              <p class="pub__venue">
-                IEEE Control Systems Letters, 2026
-              </p>
-              <p class="pub__links">
+              <p class="pub__venue">IEEE Control Systems Letters, 2026</p>
+              <p class="links">
                 <a href="https://doi.org/10.1109/LCSYS.2026.3737992">DOI</a>
                 <a href="https://arxiv.org/abs/2605.22251">arXiv</a>
                 <a href="https://arxiv.org/pdf/2605.22251">PDF</a>
               </p>
-            </li>
-            <li class="pub">
+            </div>
+          </li>
+          <li class="work grid">
+            <a class="work__figure" href="https://arxiv.org/abs/2503.14898">
+              <img
+                class="fig fig--diagram"
+                src="assets/img/papers/online-optimization.webp?v=2"
+                alt="Schematic: the minimiser of the cost moves as hidden parameters evolve. After collecting N gradients, the method identifies the dynamics and its solution tracks the optimum."
+                width="1200"
+                height="470"
+                loading="lazy"
+              />
+            </a>
+            <div class="work__body">
               <h3 class="pub__title">
                 Online Optimization with Unknown Time-Varying Parameters
               </h3>
@@ -461,12 +549,24 @@ Networks for Learning Hybrid Dynamical Systems&rdquo; was
               <p class="pub__venue">
                 IEEE Control Systems Letters, Vol. 9, pp. 1610&ndash;1615, 2025
               </p>
-              <p class="pub__links">
+              <p class="links">
                 <a href="https://doi.org/10.1109/LCSYS.2025.3582207">DOI</a>
                 <a href="https://arxiv.org/abs/2503.14898">arXiv</a>
               </p>
-            </li>
-            <li class="pub">
+            </div>
+          </li>
+          <li class="work grid">
+            <a class="work__figure" href="https://arxiv.org/abs/2601.17154">
+              <img
+                class="fig fig--diagram"
+                src="assets/img/papers/synchro-waveform.webp"
+                alt="An inverter-based resource connected to the grid through a power line, with the voltage and current waveforms during a disturbance."
+                width="1200"
+                height="949"
+                loading="lazy"
+              />
+            </a>
+            <div class="work__body">
               <h3 class="pub__title">
                 Data-Efficient Physics-Informed Learning for Synchro-Waveform
                 Analytics of Grid-Integrated Inverter-Based Resources
@@ -479,11 +579,23 @@ Networks for Learning Hybrid Dynamical Systems&rdquo; was
                 IEEE International Conference on Harmonics and Quality of Power
                 (ICHQP), 2026
               </p>
-              <p class="pub__links">
+              <p class="links">
                 <a href="https://arxiv.org/abs/2601.17154">arXiv</a>
               </p>
-            </li>
-            <li class="pub">
+            </div>
+          </li>
+          <li class="work grid">
+            <a class="work__figure" href="https://arxiv.org/abs/2201.09461">
+              <img
+                class="fig fig--diagram"
+                src="assets/img/papers/economic-dispatch.webp"
+                alt="Generators coupled through a global network, a local network, and a load network."
+                width="1200"
+                height="709"
+                loading="lazy"
+              />
+            </a>
+            <div class="work__body">
               <h3 class="pub__title">
                 A Partially Distributed Fixed-Time Economic Dispatch Algorithm
                 with Kron&rsquo;s Modeled Power Transmission Losses
@@ -495,58 +607,58 @@ Networks for Learning Hybrid Dynamical Systems&rdquo; was
               <p class="pub__venue">
                 IEEE Transactions on Control of Network Systems, 2023
               </p>
-              <p class="pub__links">
+              <p class="links">
                 <a href="https://doi.org/10.1109/TCNS.2023.3290110">DOI</a>
                 <a href="https://arxiv.org/abs/2201.09461">arXiv</a>
               </p>
-            </li>
-          </ol>
-        </div>
+            </div>
+          </li>
+        </ol>
+        <p class="grid section__more">
+          <a class="arrow-link" href="publications.html">All publications</a>
+        </p>
       </section>
 
-      <section class="section">
-        <div class="wrap">
-          <div class="section__head">
-            <h2>Honors &amp; Awards</h2>
-          </div>
-          <div>
-            <ul>
-              <li>
-                Dean&rsquo;s Distinguished Fellowship, University of California,
-                Riverside
-              </li>
-              <li>
-                Gold medal for outstanding student in academics, IIT Jodhpur
-              </li>
-              <li>
-                Best B.Tech. undergraduate thesis in the department, NIT
-                Srinagar
-              </li>
-            </ul>
-          </div>
-        </div>
+      <section class="shell grid section" aria-labelledby="honors-heading">
+        <h2 class="section__label" id="honors-heading">Honors &amp; Awards</h2>
+        <ul class="section__body plain-list">
+          <li>
+            Dean&rsquo;s Distinguished Fellowship, University of California,
+            Riverside
+          </li>
+          <li>Gold medal for outstanding student in academics, IIT Jodhpur</li>
+          <li>
+            Best B.Tech. undergraduate thesis in the department, NIT Srinagar
+          </li>
+        </ul>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="wrap site-footer__inner">
-        <p style="margin: 0">
-          &copy; 2026 Shivanshu Tripathi &middot; Electrical and Computer
-          Engineering, UC Riverside
+    <footer class="shell site-footer">
+      <div>
+        <a class="site-footer__name" href="index.html">Shivanshu Tripathi</a>
+        <p class="label site-footer__meta">
+          Electrical and Computer Engineering, UC Riverside &middot; &copy; 2026
         </p>
-        <ul class="social">
-          <li><a href="mailto:strip008@ucr.edu">Email</a></li>
-          <li><a href="https://github.com/shivanshutripath">GitHub</a></li>
-          <li>
-            <a
-              href="https://scholar.google.com/citations?user=dGasatwAAAAJ&amp;hl=en"
-              >Scholar</a
-            >
-          </li>
-        </ul>
       </div>
+      <nav class="contact-links" aria-label="Contact and profiles">
+        <a href="mailto:strip008@ucr.edu"
+          ><span class="icon icon--mail" aria-hidden="true"></span>Email</a
+        >
+        <a
+          href="https://scholar.google.com/citations?user=dGasatwAAAAJ&amp;hl=en"
+          ><span class="icon icon--scholar" aria-hidden="true"></span>Scholar</a
+        >
+        <a href="https://github.com/shivanshutripath"
+          ><span class="icon icon--github" aria-hidden="true"></span>GitHub</a
+        >
+        <a href="https://www.linkedin.com/in/shivanshu-tripathi-1938351b4s/"
+          ><span class="icon icon--linkedin" aria-hidden="true"></span
+          >LinkedIn</a
+        >
+      </nav>
     </footer>
 
-    <script src="assets/js/main.js?v=2"></script>
+    <script src="assets/js/main.js?v=6"></script>
   </body>
 </html>

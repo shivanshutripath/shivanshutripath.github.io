@@ -8,363 +8,479 @@
       name="description"
       content="Research projects of Shivanshu Tripathi: agentic AI for power systems, physics-informed machine learning, online optimization, and distributed control."
     />
-    <link rel="icon" href="assets/img/favicon.png?v=6" />
-    <link rel="stylesheet" href="assets/css/style.css?v=8" />
+    <link rel="canonical" href="https://shivanshutripathi.com/research.html" />
+    <meta name="theme-color" content="#101113" />
+    <link rel="icon" href="assets/img/favicon.png?v=7" />
+    <link
+      rel="preload"
+      href="assets/fonts/geist-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="assets/fonts/bodoni-moda-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script src="assets/js/boot.js?v=1"></script>
+    <link rel="stylesheet" href="assets/css/style.css?v=12" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-      <div class="wrap site-header__inner">
-        <a class="brand" href="index.html">Shivanshu Tripathi</a>
-        <nav class="nav" data-nav aria-label="Main">
-          <button
-            class="nav__toggle"
-            type="button"
-            aria-expanded="false"
-            aria-controls="nav-list"
-          >
-            Menu
-          </button>
-          <ul class="nav__list" id="nav-list">
-            <li><a href="index.html">About</a></li>
-            <li><a href="research.html" aria-current="page">Research</a></li>
-            <li><a href="publications.html">Publications</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
+      <div class="shell site-header__inner">
+        <a class="brand" href="index.html"
+          >Shivanshu Tripathi<span class="brand__dot" aria-hidden="true"
+            >.</span
+          ></a
+        >
+        <nav class="nav" aria-label="Main">
+          <a href="index.html">About</a>
+          <a href="research.html" aria-current="page">Research</a>
+          <a href="publications.html">Publications</a>
+          <a href="contact.html">Contact</a>
         </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle hidden>
+          <span class="icon" aria-hidden="true"></span>
+        </button>
       </div>
     </header>
 
     <main id="main">
-      <section class="section section--plain">
-        <div class="wrap">
-          <p class="eyebrow">Research</p>
-          <h1>What I work on</h1>
-          <div class="prose">
-            <p>
-              Machine learning is now good enough to be asked engineering
-              questions, and bad enough at arithmetic that we should not trust
-              its answers on their own. My research builds systems where the
-              model is held to something external and checkable &mdash; a
-              numerical solver, a circuit equation, a test suite &mdash; so that
-              the result is both data-efficient and verifiable. Most of this
-              work is grounded in power systems, where being wrong is expensive.
+      <header class="shell page-header">
+        <h1 class="page-title">Research</h1>
+        <p class="page-lead" data-typed>What I work on.</p>
+      </header>
+
+      <section class="shell grid section" aria-labelledby="overview-heading">
+        <h2 class="section__label" id="overview-heading">Overview</h2>
+        <div class="section__body prose">
+          <p>
+            Machine learning is now good enough to be asked engineering
+            questions, and bad enough at arithmetic that we should not trust its
+            answers on their own. My research builds systems where the model is
+            held to something external and checkable &mdash; a numerical solver,
+            a circuit equation, a test suite &mdash; so that the result is both
+            data-efficient and verifiable. Most of this work is grounded in
+            power systems, where being wrong is expensive.
+          </p>
+          <p>
+            Interests: agentic AI, physics-informed machine learning, foundation
+            models, scientific machine learning, optimization, and smart grids.
+          </p>
+        </div>
+      </section>
+
+      <section class="shell grid section" aria-labelledby="projects-heading">
+        <div class="section__side">
+          <h2 class="section__label" id="projects-heading">Projects</h2>
+          <nav class="index" aria-label="Projects" data-index>
+            <a href="#cooperative-learning"
+              >Cooperative learning of shared latent dynamics</a
+            >
+            <a href="#hybrid-surrogates"
+              >Hybrid surrogates across discontinuities</a
+            >
+            <a href="#tool-augmented-llms"
+              >Tool-augmented LLMs for power systems</a
+            >
+            <a href="#agents">Agents that are made to prove themselves</a>
+            <a href="#synchro-waveform"
+              >Physics-informed synchro-waveform analytics</a
+            >
+            <a href="#event-detection"
+              >Event detection in continuous waveforms</a
+            >
+            <a href="#online-optimization"
+              >Online optimization with latent parameters</a
+            >
+            <a href="#distributed-optimization"
+              >Distributed optimization for multi-agent systems</a
+            >
+          </nav>
+        </div>
+
+        <div class="projects">
+          <article class="project" id="cooperative-learning">
+            <p class="label">2026 &middot; submitted to L4DC</p>
+            <h3 class="project__title">
+              Cooperative learning of shared latent dynamics
+            </h3>
+            <figure class="project__figure">
+              <img
+                class="fig fig--photo"
+                src="assets/img/papers/cooperative-learning.webp"
+                alt="Webots disaster-response simulation with ground stations, UAVs, and a charging robot."
+                width="1200"
+                height="630"
+                loading="lazy"
+              />
+            </figure>
+            <p class="project__text">
+              Networked agents agree on a decision whose cost depends on private
+              parameters they cannot measure. The parameters share unknown
+              linear dynamics and are seen only through finitely many noisy
+              gradients. Stations reconstruct the parameters from windows of
+              gradients, learn the dynamics by averaging instrumental-variable
+              moments with their neighbors, and track the moving minimizer on
+              forecast gradients. On a Webots disaster-response run, six station
+              processes keep a charging robot within about 3&nbsp;m of the best
+              position after telemetry stops. Each station sends only its
+              iterates, its gradient tracker, and two moment matrices.
             </p>
-            <p class="muted">
-              Interests: agentic AI, physics-informed machine learning,
-              foundation models, scientific machine learning, optimization, and
-              smart grids.
+            <p class="links">
+              <a href="cooperative-learning/">Project page</a>
+              <a href="cooperative-learning/papers/main.pdf">PDF</a>
+              <a href="cooperative-learning/download/code.zip">Code</a>
             </p>
-          </div>
+          </article>
+
+          <article class="project" id="hybrid-surrogates">
+            <p class="label">2026 &ndash; present</p>
+            <h3 class="project__title">
+              Hybrid surrogates across discontinuities
+            </h3>
+            <figure class="project__figure">
+              <img
+                class="fig fig--diagram"
+                src="assets/img/papers/hybrid-time-pinns.webp"
+                alt="A hybrid execution: smooth flows inside each domain, joined by jumps between domains."
+                width="1200"
+                height="380"
+                loading="lazy"
+              />
+            </figure>
+            <p class="project__text">
+              A surrogate of a hybrid system should itself be a hybrid system.
+              Contact and impact do not live in one smooth equation: a bouncing
+              ball reverses its velocity at an instant, and a press-fitted pin
+              sticks, slips, and lets go. DA-PINNs put one small network on each
+              smooth interval and train the networks, the event times, and the
+              unknown physical parameters together. The number of events is
+              identified rather than fixed. On the ball the method finds four
+              impacts and the restitution to 0.1%. On a MuJoCo gantry pulling a
+              press-fitted pin, it recovers the
+              stick&ndash;slip&ndash;release sequence and both friction
+              coefficients within 2%, including the pin velocity, which is never
+              measured.
+            </p>
+            <p class="links">
+              <a
+                href="https://shivanshutripath.github.io/dapinn-hybrid-surrogates/"
+                >Project page</a
+              >
+              <a
+                href="https://github.com/shivanshutripath/dapinn-hybrid-surrogates"
+                >Code</a
+              >
+            </p>
+          </article>
+
+          <article class="project" id="tool-augmented-llms">
+            <p class="label">2025 &ndash; present &middot; dissertation</p>
+            <h3 class="project__title">
+              Tool-augmented LLMs for power systems
+            </h3>
+            <figure class="project__figure">
+              <img
+                class="fig fig--diagram"
+                src="assets/img/papers/veragrid-agent.webp"
+                alt="An LLM alone reports the wrong line loss; the LLM paired with the VeraGrid solver reports the correct one."
+                width="1200"
+                height="507"
+                loading="lazy"
+              />
+            </figure>
+            <p class="project__text">
+              Answering questions about distribution optimal power flow requires
+              a solver, not recall. VeraGrid-Agent writes the feeder and DER
+              simulator input, executes the open-source VeraGrid solver, and
+              reads back only the relevant result sections, keeping the context
+              compact and every claim traceable to solver output. On
+              VeraGrid-MCQ-150, a deterministic benchmark of 150
+              expert-templated questions we introduced, no-tool reasoning scores
+              42.7&ndash;49.3% while the agent reaches 97.3&ndash;100%.
+            </p>
+            <p class="links">
+              <a href="https://arxiv.org/abs/2607.25155">Paper</a>
+            </p>
+          </article>
+
+          <article class="project" id="agents">
+            <p class="label">2025 &ndash; present</p>
+            <h3 class="project__title">
+              Agents that are made to prove themselves
+            </h3>
+            <figure class="project__figure">
+              <img
+                class="fig fig--diagram"
+                src="assets/img/papers/robot-controller.webp"
+                alt="Pipeline in which two LLMs update a prompt and generate a controller for a 3D Webots environment."
+                width="1200"
+                height="572"
+                loading="lazy"
+              />
+            </figure>
+            <p class="project__text">
+              Two lines of work on holding generated artifacts to executable
+              specifications. A test-driven agentic framework synthesizes
+              deployable low-level robot controllers, alternating between
+              prompt-level refinement and direct code editing in response to
+              structured PyTest feedback, evaluated on 2D navigation and 3D
+              Webots scenes. MathAgent, with Kishor Kumar Bhaumik, builds a
+              SciPy-augmented benchmark for agentic scientific computation.
+            </p>
+            <p class="links">
+              <a href="https://arxiv.org/abs/2603.00455">Paper</a>
+              <a
+                href="https://shivanshutripath.github.io/robotic_controller.github.io/"
+                >Project page</a
+              >
+            </p>
+          </article>
+
+          <article class="project" id="synchro-waveform">
+            <p class="label">2024 &ndash; present</p>
+            <h3 class="project__title">
+              Physics-informed synchro-waveform analytics
+            </h3>
+            <figure class="project__figure">
+              <img
+                class="fig fig--diagram"
+                src="assets/img/papers/synchro-waveform.webp"
+                alt="An inverter-based resource connected to the grid through a power line, with the voltage and current waveforms during a disturbance."
+                width="1200"
+                height="949"
+                loading="lazy"
+              />
+            </figure>
+            <p class="project__text">
+              Inverter-based resources are hard to model from data because
+              disturbance events are rare. Embedding the circuit relationships
+              into the learning problem compensates for that scarcity: the
+              framework estimates the IBR terminal current response from only a
+              few network disturbance signatures, and in the harder case jointly
+              identifies the transient dynamics and the unknown line parameters.
+              Validated on real waveform measurement unit data across several
+              sampling rates.
+            </p>
+            <p class="links">
+              <a href="https://arxiv.org/abs/2601.17154">Paper</a>
+            </p>
+          </article>
+
+          <article class="project" id="event-detection">
+            <p class="label">2024 &ndash; present</p>
+            <h3 class="project__title">
+              Event detection in continuous waveforms
+            </h3>
+            <figure class="project__figure">
+              <img
+                class="fig fig--diagram"
+                src="assets/img/papers/event-detection.webp"
+                alt="Waveforms and their log-spectrograms for harmonic, interharmonic, flicker, and oscillatory events."
+                width="1200"
+                height="772"
+                loading="lazy"
+              />
+            </figure>
+            <p class="project__text">
+              Recasting event detection in continuously recorded IBR waveforms
+              as temporal object detection on spectrograms. Short-time Fourier
+              transforms per channel are stacked into a tensor, which exposes
+              transient and harmonic signatures more explicitly than raw time
+              series; a U-Net over that representation beats an
+              equivalent-capacity raw-waveform detector on both single-phase
+              disturbances and three-phase faults.
+            </p>
+            <p class="links">
+              <a href="https://arxiv.org/abs/2607.20817">Paper</a>
+              <a
+                href="https://github.com/shivanshutripath/Spectrogram-Based-Temporal-Event-Detection"
+                >Code</a
+              >
+            </p>
+          </article>
+
+          <article class="project" id="online-optimization">
+            <p class="label">2023 &ndash; present</p>
+            <h3 class="project__title">
+              Online optimization with latent parameters
+            </h3>
+            <figure class="project__figure">
+              <img
+                class="fig fig--diagram"
+                src="assets/img/papers/online-optimization.webp?v=2"
+                alt="Schematic: the minimiser of the cost moves as hidden parameters evolve. After collecting N gradients, the method identifies the dynamics and its solution tracks the optimum."
+                width="1200"
+                height="470"
+                loading="lazy"
+              />
+            </figure>
+            <p class="project__text">
+              What if the cost function you are minimizing depends on parameters
+              you cannot measure, evolving under dynamics you do not know? Using
+              control-theoretic identification on gradient measurements alone,
+              the parameter dynamics can be recovered in the original
+              coordinates &mdash; and, under mild conditions, from only finitely
+              many measurements. A follow-up handles noisy gradients via a
+              Gauss-Markov reconstruction and an instrumental-variable
+              estimator, with a bound on expected tracking error.
+            </p>
+            <p class="links">
+              <a href="https://doi.org/10.1109/LCSYS.2025.3582207">L-CSS</a>
+              <a href="https://arxiv.org/abs/2605.22251">Follow-up</a>
+            </p>
+          </article>
+
+          <article class="project" id="distributed-optimization">
+            <p class="label">2021 &ndash; present</p>
+            <h3 class="project__title">
+              Distributed optimization for multi-agent systems
+            </h3>
+            <figure class="project__figure">
+              <img
+                class="fig fig--diagram"
+                src="assets/img/papers/economic-dispatch.webp"
+                alt="Generators coupled through a global network, a local network, and a load network."
+                width="1200"
+                height="709"
+                loading="lazy"
+              />
+            </figure>
+            <p class="project__text">
+              Earlier and continuing work on coordination without a coordinator:
+              a partially distributed economic dispatch algorithm that converges
+              in fixed time while accounting for transmission losses through
+              Kron&rsquo;s model, algorithm fusion for heterogeneous online
+              learning, and exact distributed attitude alignment on SO(3) for
+              robot teams whose local objectives conflict.
+            </p>
+            <p class="links">
+              <a href="https://doi.org/10.1109/TCNS.2023.3290110">TCNS</a>
+              <a href="https://arxiv.org/abs/2312.05432">ACC 2025</a>
+            </p>
+          </article>
         </div>
       </section>
 
-      <section class="section">
-        <div class="wrap">
-          <div class="section__head">
-            <h2>Projects</h2>
-          </div>
-
-          <ul class="cards">
-            <li class="card">
-              <p class="card__meta">2026 &middot; submitted to L4DC</p>
-              <h3>Cooperative learning of shared latent dynamics</h3>
-              <p class="muted">
-                Networked agents agree on a decision whose cost depends on
-                private parameters they cannot measure. The parameters share
-                unknown linear dynamics and are seen only through finitely many
-                noisy gradients. Stations reconstruct the parameters from
-                windows of gradients, learn the dynamics by averaging
-                instrumental-variable moments with their neighbors, and track
-                the moving minimizer on forecast gradients. On a Webots
-                disaster-response run, six station processes keep a charging
-                robot within about 3&nbsp;m of the best position after telemetry
-                stops. Each station sends only its iterates, its gradient
-                tracker, and two moment matrices.
+      <section class="shell grid section" aria-labelledby="talks-heading">
+        <h2 class="section__label" id="talks-heading">
+          Talks &amp; presentations
+        </h2>
+        <ul class="section__body rows">
+          <li>
+            <span class="rows__key">Mar 2026</span>
+            <div>
+              <h3>Physics-informed learning</h3>
+              <p>NSF presentation, Rutgers University, March 17, 2026.</p>
+            </div>
+          </li>
+          <li>
+            <span class="rows__key">Sep 2025</span>
+            <div>
+              <h3>NC4 talk</h3>
+              <p>Army Research Laboratory, September 18, 2025.</p>
+            </div>
+          </li>
+          <li>
+            <span class="rows__key">Sep 2024</span>
+            <div>
+              <h3>NC4 work</h3>
+              <p>Army Research Laboratory, September 26, 2024.</p>
+            </div>
+          </li>
+          <li>
+            <span class="rows__key">Ongoing</span>
+            <div>
+              <h3>Quarterly project updates</h3>
+              <p>
+                Presented to the Army Research Laboratory as the funding agency.
               </p>
-              <p class="pub__links">
-                <a href="cooperative-learning/">Project page</a>
-                <a href="cooperative-learning/papers/main.pdf">PDF</a>
-                <a href="cooperative-learning/download/code.zip">Code</a>
-              </p>
-            </li>
-
-            <li class="card">
-              <p class="card__meta">2026 &ndash; present</p>
-              <h3>Hybrid surrogates across discontinuities</h3>
-              <p class="muted">
-                A surrogate of a hybrid system should itself be a hybrid
-                system. Contact and impact do not live in one smooth equation:
-                a bouncing ball reverses its velocity at an instant, and a
-                press-fitted pin sticks, slips, and lets go. DA-PINNs put one
-                small network on each smooth interval and train the networks,
-                the event times, and the unknown physical parameters together.
-                The number of events is identified rather than fixed. On the
-                ball the method finds four impacts and the restitution to
-                0.1%. On a MuJoCo gantry pulling a press-fitted pin, it
-                recovers the stick&ndash;slip&ndash;release sequence and both
-                friction coefficients within 2%, including the pin velocity,
-                which is never measured.
-              </p>
-              <p class="pub__links">
-                <a href="https://shivanshutripath.github.io/dapinn-hybrid-surrogates/">Project page</a>
-                <a
-                  href="https://github.com/shivanshutripath/dapinn-hybrid-surrogates"
-                  >Code</a
-                >
-              </p>
-            </li>
-
-            <li class="card">
-              <p class="card__meta">2025 &ndash; present &middot; dissertation</p>
-              <h3>Tool-augmented LLMs for power systems</h3>
-              <p class="muted">
-                Answering questions about distribution optimal power flow
-                requires a solver, not recall. VeraGrid-Agent writes the feeder
-                and DER simulator input, executes the open-source VeraGrid
-                solver, and reads back only the relevant result sections,
-                keeping the context compact and every claim traceable to solver
-                output. On VeraGrid-MCQ-150, a deterministic benchmark of 150
-                expert-templated questions we introduced, no-tool reasoning
-                scores 42.7&ndash;49.3% while the agent reaches
-                97.3&ndash;100%.
-              </p>
-              <p class="pub__links">
-                <a href="https://arxiv.org/abs/2607.25155">Paper</a>
-              </p>
-            </li>
-
-            <li class="card">
-              <p class="card__meta">2025 &ndash; present</p>
-              <h3>Agents that are made to prove themselves</h3>
-              <p class="muted">
-                Two lines of work on holding generated artifacts to executable
-                specifications. A test-driven agentic framework synthesizes
-                deployable low-level robot controllers, alternating between
-                prompt-level refinement and direct code editing in response to
-                structured PyTest feedback, evaluated on 2D navigation and 3D
-                Webots scenes. MathAgent, with Kishor Kumar Bhaumik, builds a
-                SciPy-augmented benchmark for agentic scientific computation.
-              </p>
-              <p class="pub__links">
-                <a href="https://arxiv.org/abs/2603.00455">Paper</a>
-                <a
-                  href="https://shivanshutripath.github.io/robotic_controller.github.io/"
-                  >Project page</a
-                >
-              </p>
-            </li>
-
-            <li class="card">
-              <p class="card__meta">2024 &ndash; present</p>
-              <h3>Physics-informed synchro-waveform analytics</h3>
-              <p class="muted">
-                Inverter-based resources are hard to model from data because
-                disturbance events are rare. Embedding the circuit relationships
-                into the learning problem compensates for that scarcity: the
-                framework estimates the IBR terminal current response from only
-                a few network disturbance signatures, and in the harder case
-                jointly identifies the transient dynamics and the unknown line
-                parameters. Validated on real waveform measurement unit data
-                across several sampling rates.
-              </p>
-              <p class="pub__links">
-                <a href="https://arxiv.org/abs/2601.17154">Paper</a>
-              </p>
-            </li>
-
-            <li class="card">
-              <p class="card__meta">2024 &ndash; present</p>
-              <h3>Event detection in continuous waveforms</h3>
-              <p class="muted">
-                Recasting event detection in continuously recorded IBR waveforms
-                as temporal object detection on spectrograms. Short-time Fourier
-                transforms per channel are stacked into a tensor, which exposes
-                transient and harmonic signatures more explicitly than raw
-                time series; a U-Net over that representation beats an
-                equivalent-capacity raw-waveform detector on both single-phase
-                disturbances and three-phase faults.
-              </p>
-              <p class="pub__links">
-                <a href="https://arxiv.org/abs/2607.20817">Paper</a>
-                <a
-                  href="https://github.com/shivanshutripath/Spectrogram-Based-Temporal-Event-Detection"
-                  >Code</a
-                >
-              </p>
-            </li>
-
-            <li class="card">
-              <p class="card__meta">2023 &ndash; present</p>
-              <h3>Online optimization with latent parameters</h3>
-              <p class="muted">
-                What if the cost function you are minimizing depends on
-                parameters you cannot measure, evolving under dynamics you do
-                not know? Using control-theoretic identification on gradient
-                measurements alone, the parameter dynamics can be recovered in
-                the original coordinates &mdash; and, under mild conditions,
-                from only finitely many measurements. A follow-up handles noisy
-                gradients via a Gauss-Markov reconstruction and an
-                instrumental-variable estimator, with a bound on expected
-                tracking error.
-              </p>
-              <p class="pub__links">
-                <a href="https://doi.org/10.1109/LCSYS.2025.3582207">L-CSS</a>
-                <a href="https://arxiv.org/abs/2605.22251">Follow-up</a>
-              </p>
-            </li>
-
-            <li class="card">
-              <p class="card__meta">2021 &ndash; present</p>
-              <h3>Distributed optimization for multi-agent systems</h3>
-              <p class="muted">
-                Earlier and continuing work on coordination without a
-                coordinator: a partially distributed economic dispatch algorithm
-                that converges in fixed time while accounting for transmission
-                losses through Kron&rsquo;s model, algorithm fusion for
-                heterogeneous online learning, and exact distributed attitude
-                alignment on SO(3) for robot teams whose local objectives
-                conflict.
-              </p>
-              <p class="pub__links">
-                <a href="https://doi.org/10.1109/TCNS.2023.3290110">TCNS</a>
-                <a href="https://arxiv.org/abs/2312.05432">ACC 2025</a>
-              </p>
-            </li>
-          </ul>
-        </div>
+            </div>
+          </li>
+        </ul>
       </section>
 
-      <section class="section">
-        <div class="wrap">
-          <div class="section__head">
-            <h2>Talks &amp; presentations</h2>
-          </div>
-          <ul class="stack-list prose">
-            <li>
-              <span class="stack-list__key">Mar 2026</span>
-              <div>
-                <h3>Physics-informed learning</h3>
-                <p class="muted">
-                  NSF presentation, Rutgers University, March 17, 2026.
-                </p>
-              </div>
-            </li>
-            <li>
-              <span class="stack-list__key">Sep 2025</span>
-              <div>
-                <h3>NC4 talk</h3>
-                <p class="muted">
-                  Army Research Laboratory, September 18, 2025.
-                </p>
-              </div>
-            </li>
-            <li>
-              <span class="stack-list__key">Sep 2024</span>
-              <div>
-                <h3>NC4 work</h3>
-                <p class="muted">
-                  Army Research Laboratory, September 26, 2024.
-                </p>
-              </div>
-            </li>
-            <li>
-              <span class="stack-list__key">Ongoing</span>
-              <div>
-                <h3>Quarterly project updates</h3>
-                <p class="muted">
-                  Presented to the Army Research Laboratory as the funding
-                  agency.
-                </p>
-              </div>
-            </li>
-          </ul>
-        </div>
+      <section class="shell grid section" aria-labelledby="service-heading">
+        <h2 class="section__label" id="service-heading">Professional service</h2>
+        <ul class="section__body rows">
+          <li>
+            <span class="rows__key">Power systems</span>
+            <div>
+              <p>
+                Reviewer for IEEE Transactions on Smart Grid, IEEE Transactions
+                on Dependable and Secure Computing, and IEEE PES Grid Edge.
+              </p>
+            </div>
+          </li>
+          <li>
+            <span class="rows__key">Control</span>
+            <div>
+              <p>
+                Reviewer for IEEE Transactions on Automatic Control, IEEE
+                Control Systems Letters, the Conference on Decision and Control,
+                the American Control Conference, the Conference on Control
+                Technology and Applications, and the European Control
+                Conference.
+              </p>
+            </div>
+          </li>
+        </ul>
       </section>
 
-      <section class="section">
-        <div class="wrap">
-          <div class="section__head">
-            <h2>Professional service</h2>
-          </div>
-          <ul class="stack-list prose">
-            <li>
-              <span class="stack-list__key">Power systems</span>
-              <div>
-                <p class="muted">
-                  Reviewer for IEEE Transactions on Smart Grid, IEEE
-                  Transactions on Dependable and Secure Computing, and IEEE PES
-                  Grid Edge.
-                </p>
-              </div>
-            </li>
-            <li>
-              <span class="stack-list__key">Control</span>
-              <div>
-                <p class="muted">
-                  Reviewer for IEEE Transactions on Automatic Control, IEEE
-                  Control Systems Letters, the Conference on Decision and
-                  Control, the American Control Conference, the Conference on
-                  Control Technology and Applications, and the European Control
-                  Conference.
-                </p>
-              </div>
-            </li>
-          </ul>
-        </div>
-      </section>
-
-      <section class="section">
-        <div class="wrap">
-          <div class="section__head">
-            <h2>Tools I use</h2>
-          </div>
-          <ul class="stack-list prose">
-            <li>
-              <span class="stack-list__key">Languages</span>
-              <div><p class="muted">Python, C++, MATLAB</p></div>
-            </li>
-            <li>
-              <span class="stack-list__key">Learning</span>
-              <div><p class="muted">PyTorch, TensorFlow</p></div>
-            </li>
-            <li>
-              <span class="stack-list__key">Solvers</span>
-              <div><p class="muted">CPLEX, OSQP</p></div>
-            </li>
-            <li>
-              <span class="stack-list__key">Simulators</span>
-              <div>
-                <p class="muted">
-                  PSCAD, OpenDSS, VeraGrid, Webots, MuJoCo, ns-3
-                </p>
-              </div>
-            </li>
-          </ul>
-        </div>
+      <section class="shell grid section" aria-labelledby="tools-heading">
+        <h2 class="section__label" id="tools-heading">Tools I use</h2>
+        <ul class="section__body rows">
+          <li>
+            <span class="rows__key">Languages</span>
+            <div><p>Python, C++, MATLAB</p></div>
+          </li>
+          <li>
+            <span class="rows__key">Learning</span>
+            <div><p>PyTorch, TensorFlow</p></div>
+          </li>
+          <li>
+            <span class="rows__key">Solvers</span>
+            <div><p>CPLEX, OSQP</p></div>
+          </li>
+          <li>
+            <span class="rows__key">Simulators</span>
+            <div><p>PSCAD, OpenDSS, VeraGrid, Webots, MuJoCo, ns-3</p></div>
+          </li>
+        </ul>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="wrap site-footer__inner">
-        <p style="margin: 0">
-          &copy; 2026 Shivanshu Tripathi &middot; Electrical and Computer
-          Engineering, UC Riverside
+    <footer class="shell site-footer">
+      <div>
+        <a class="site-footer__name" href="index.html">Shivanshu Tripathi</a>
+        <p class="label site-footer__meta">
+          Electrical and Computer Engineering, UC Riverside &middot; &copy; 2026
         </p>
-        <ul class="social">
-          <li><a href="mailto:strip008@ucr.edu">Email</a></li>
-          <li><a href="https://github.com/shivanshutripath">GitHub</a></li>
-          <li>
-            <a
-              href="https://scholar.google.com/citations?user=dGasatwAAAAJ&amp;hl=en"
-              >Scholar</a
-            >
-          </li>
-        </ul>
       </div>
+      <nav class="contact-links" aria-label="Contact and profiles">
+        <a href="mailto:strip008@ucr.edu"
+          ><span class="icon icon--mail" aria-hidden="true"></span>Email</a
+        >
+        <a
+          href="https://scholar.google.com/citations?user=dGasatwAAAAJ&amp;hl=en"
+          ><span class="icon icon--scholar" aria-hidden="true"></span>Scholar</a
+        >
+        <a href="https://github.com/shivanshutripath"
+          ><span class="icon icon--github" aria-hidden="true"></span>GitHub</a
+        >
+        <a href="https://www.linkedin.com/in/shivanshu-tripathi-1938351b4s/"
+          ><span class="icon icon--linkedin" aria-hidden="true"></span
+          >LinkedIn</a
+        >
+      </nav>
     </footer>
 
-    <script src="assets/js/main.js?v=2"></script>
+    <script src="assets/js/main.js?v=6"></script>
   </body>
 </html>

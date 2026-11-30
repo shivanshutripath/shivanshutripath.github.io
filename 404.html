@@ -4,44 +4,83 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Page not found &middot; Shivanshu Tripathi</title>
-    <link rel="icon" href="/assets/img/favicon.png?v=6" />
-    <link rel="stylesheet" href="/assets/css/style.css?v=8" />
+    <meta name="theme-color" content="#101113" />
+    <link rel="icon" href="/assets/img/favicon.png?v=7" />
+    <link
+      rel="preload"
+      href="/assets/fonts/geist-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/fonts/bodoni-moda-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script src="/assets/js/boot.js?v=1"></script>
+    <link rel="stylesheet" href="/assets/css/style.css?v=12" />
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <header class="site-header">
-      <div class="wrap site-header__inner">
-        <a class="brand" href="/">Shivanshu Tripathi</a>
-        <nav class="nav" data-nav aria-label="Main">
-          <button
-            class="nav__toggle"
-            type="button"
-            aria-expanded="false"
-            aria-controls="nav-list"
-          >
-            Menu
-          </button>
-          <ul class="nav__list" id="nav-list">
-            <li><a href="/index.html">About</a></li>
-            <li><a href="/research.html">Research</a></li>
-            <li><a href="/publications.html">Publications</a></li>
-            <li><a href="/contact.html">Contact</a></li>
-          </ul>
+      <div class="shell site-header__inner">
+        <a class="brand" href="/"
+          >Shivanshu Tripathi<span class="brand__dot" aria-hidden="true"
+            >.</span
+          ></a
+        >
+        <nav class="nav" aria-label="Main">
+          <a href="/index.html">About</a>
+          <a href="/research.html">Research</a>
+          <a href="/publications.html">Publications</a>
+          <a href="/contact.html">Contact</a>
         </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle hidden>
+          <span class="icon" aria-hidden="true"></span>
+        </button>
       </div>
     </header>
 
-    <main class="section section--plain">
-      <div class="wrap">
-        <p class="eyebrow">Error 404</p>
-        <h1>This page does not exist</h1>
-        <p>
-          The link may be out of date. Try the
+    <main id="main">
+      <header class="shell page-header">
+        <h1 class="page-title">Page not found</h1>
+        <p class="page-lead" data-typed>
+          This page does not exist. The link may be out of date. Try the
           <a href="/">homepage</a> or the
           <a href="/publications.html">publication list</a>.
         </p>
-      </div>
+      </header>
     </main>
 
-    <script src="/assets/js/main.js?v=2"></script>
+    <footer class="shell site-footer">
+      <div>
+        <a class="site-footer__name" href="/">Shivanshu Tripathi</a>
+        <p class="label site-footer__meta">
+          Electrical and Computer Engineering, UC Riverside &middot; &copy; 2026
+        </p>
+      </div>
+      <nav class="contact-links" aria-label="Contact and profiles">
+        <a href="mailto:strip008@ucr.edu"
+          ><span class="icon icon--mail" aria-hidden="true"></span>Email</a
+        >
+        <a
+          href="https://scholar.google.com/citations?user=dGasatwAAAAJ&amp;hl=en"
+          ><span class="icon icon--scholar" aria-hidden="true"></span>Scholar</a
+        >
+        <a href="https://github.com/shivanshutripath"
+          ><span class="icon icon--github" aria-hidden="true"></span>GitHub</a
+        >
+        <a href="https://www.linkedin.com/in/shivanshu-tripathi-1938351b4s/"
+          ><span class="icon icon--linkedin" aria-hidden="true"></span
+          >LinkedIn</a
+        >
+      </nav>
+    </footer>
+
+    <script src="/assets/js/main.js?v=6"></script>
   </body>
 </html>

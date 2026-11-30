@@ -4,74 +4,91 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>More about me &middot; Shivanshu Tripathi</title>
-    <meta
-      name="description"
-      content="More about Shivanshu Tripathi beyond research. Coming soon."
+    <meta name="description" content="More about Shivanshu Tripathi beyond research. Coming soon." />
+    <meta name="theme-color" content="#101113" />
+    <link rel="icon" href="assets/img/favicon.png?v=7" />
+    <link
+      rel="preload"
+      href="assets/fonts/geist-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
-    <link rel="icon" href="assets/img/favicon.png?v=6" />
-    <link rel="stylesheet" href="assets/css/style.css?v=8" />
+    <link
+      rel="preload"
+      href="assets/fonts/bodoni-moda-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script src="assets/js/boot.js?v=1"></script>
+    <link rel="stylesheet" href="assets/css/style.css?v=12" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
-      <div class="wrap site-header__inner">
-        <a class="brand" href="index.html">Shivanshu Tripathi</a>
-        <nav class="nav" data-nav aria-label="Main">
-          <button
-            class="nav__toggle"
-            type="button"
-            aria-expanded="false"
-            aria-controls="nav-list"
-          >
-            Menu
-          </button>
-          <ul class="nav__list" id="nav-list">
-            <li><a href="index.html">About</a></li>
-            <li><a href="research.html">Research</a></li>
-            <li><a href="publications.html">Publications</a></li>
-            <li><a href="contact.html">Contact</a></li>
-          </ul>
+      <div class="shell site-header__inner">
+        <a class="brand" href="index.html"
+          >Shivanshu Tripathi<span class="brand__dot" aria-hidden="true"
+            >.</span
+          ></a
+        >
+        <nav class="nav" aria-label="Main">
+          <a href="index.html">About</a>
+          <a href="research.html">Research</a>
+          <a href="publications.html">Publications</a>
+          <a href="contact.html">Contact</a>
         </nav>
+        <button class="theme-toggle" type="button" data-theme-toggle hidden>
+          <span class="icon" aria-hidden="true"></span>
+        </button>
       </div>
     </header>
 
     <main id="main">
-      <section class="section section--plain">
-        <div class="wrap">
-          <p class="eyebrow">Beyond research</p>
-          <h1>More about me</h1>
-          <div>
-            <p class="muted">Available soon.</p>
-            <p>
-              In the meantime, head back to the
-              <a href="index.html">homepage</a> or
-              <a href="contact.html">get in touch</a>.
-            </p>
-          </div>
+      <header class="shell page-header">
+        <h1 class="page-title">More about me</h1>
+      </header>
+
+      <section class="shell grid section" aria-labelledby="beyond-heading">
+        <h2 class="section__label" id="beyond-heading">Beyond research</h2>
+        <div class="section__body prose">
+          <p>Available soon.</p>
+          <p>
+            In the meantime, head back to the
+            <a href="index.html">homepage</a> or
+            <a href="contact.html">get in touch</a>.
+          </p>
         </div>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <div class="wrap site-footer__inner">
-        <p style="margin: 0">
-          &copy; 2026 Shivanshu Tripathi &middot; Electrical and Computer
-          Engineering, UC Riverside
+    <footer class="shell site-footer">
+      <div>
+        <a class="site-footer__name" href="index.html">Shivanshu Tripathi</a>
+        <p class="label site-footer__meta">
+          Electrical and Computer Engineering, UC Riverside &middot; &copy; 2026
         </p>
-        <ul class="social">
-          <li><a href="mailto:strip008@ucr.edu">Email</a></li>
-          <li><a href="https://github.com/shivanshutripath">GitHub</a></li>
-          <li>
-            <a
-              href="https://scholar.google.com/citations?user=dGasatwAAAAJ&amp;hl=en"
-              >Scholar</a
-            >
-          </li>
-        </ul>
       </div>
+      <nav class="contact-links" aria-label="Contact and profiles">
+        <a href="mailto:strip008@ucr.edu"
+          ><span class="icon icon--mail" aria-hidden="true"></span>Email</a
+        >
+        <a
+          href="https://scholar.google.com/citations?user=dGasatwAAAAJ&amp;hl=en"
+          ><span class="icon icon--scholar" aria-hidden="true"></span>Scholar</a
+        >
+        <a href="https://github.com/shivanshutripath"
+          ><span class="icon icon--github" aria-hidden="true"></span>GitHub</a
+        >
+        <a href="https://www.linkedin.com/in/shivanshu-tripathi-1938351b4s/"
+          ><span class="icon icon--linkedin" aria-hidden="true"></span
+          >LinkedIn</a
+        >
+      </nav>
     </footer>
 
-    <script src="assets/js/main.js?v=2"></script>
+    <script src="assets/js/main.js?v=6"></script>
   </body>
 </html>
