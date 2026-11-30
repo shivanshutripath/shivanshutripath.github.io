@@ -64,12 +64,16 @@ work:
 
 - The `CNAME` file in this folder holds the domain. Do not delete it; without
   it GitHub Pages forgets the domain on the next push.
-- At the domain registrar, the DNS records are four `A` records for `@`
-  (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`,
+- The domain's DNS is at Cloudflare. The records are four `A` records for
+  `@` (`185.199.108.153`, `185.199.109.153`, `185.199.110.153`,
   `185.199.111.153`) and one `CNAME` record for `www` pointing to
-  `shivanshutripath.github.io`.
-- In the repository, **Settings &rarr; Pages** shows the custom domain with
-  **Enforce HTTPS** ticked.
+  `shivanshutripath.github.io`, all set to "Proxied".
+- HTTPS comes from Cloudflare: "Always Use HTTPS" is on, and the SSL/TLS mode
+  must stay on "Full" or "Flexible". "Full (strict)" would break the site,
+  because GitHub holds no certificate of its own for the domain.
+- In the repository, **Settings &rarr; Pages** shows the custom domain. Its
+  **Enforce HTTPS** box stays unavailable while the records are proxied;
+  that is expected.
 
 The old address <https://shivanshutripath.github.io> redirects to the domain.
 The project pages in separate repositories (`dapinn-hybrid-surrogates`,
@@ -110,14 +114,20 @@ git push
   figure shows.
 - **New project**: add an `<article class="project" id="...">` in
   `research.html` and a link to that `id` in the `.index` list beside it.
-- **Research interests on the homepage**: the large lines under the
+- **Research interests on the homepage**: the large moving lines under the
   introduction are the `.lanes` list in `index.html`; each links to a project
-  `id` on the research page.
+  `id` on the research page. Write each interest once; the script repeats it
+  along its lane. The speeds are at the top of the "lanes" block in
+  `assets/js/main.js`, and where each lane is lit is set per line in
+  `assets/css/style.css`.
 - **New affiliation**: add the logo to `assets/img/logos/`, then copy an
   existing `<li>` in the Education or Experience list in `index.html`. Use
   `class="cv__logo"` for a square logo and
   `class="cv__logo cv__logo--wide"` for a horizontal wordmark, otherwise the
-  wordmark shrinks to fit a square and becomes unreadable.
+  wordmark shrinks to fit a square and becomes unreadable. The two lists sit
+  side by side and share their rows, so paired entries are the same height;
+  if either list grows past three entries, raise `--cv-rows` on `.pair` in
+  `assets/css/style.css` to the longer list's length.
 - **Photo**: overwrite `assets/img/portrait.jpg`, cropped to 4:5 (the current
   one is 600&times;750, which covers the 240 px display box on retina
   screens). Save it without location data. `assets/img/favicon.png` is a square crop of the same photo.

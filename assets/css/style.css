@@ -51,8 +51,6 @@
   --on-accent: #0e1013;
   --rule: #2c3035;
   --rule-soft: #212427;
-  /* The band of light that crosses the research interests on the home page. */
-  --lane-light: #ffffff;
 
   --page-width: 72rem;
   --gutter: clamp(1.25rem, 5vw, 4rem);
@@ -80,7 +78,6 @@
   --on-accent: #ffffff;
   --rule: #d3d6db;
   --rule-soft: #e5e7ea;
-  --lane-light: #8fb4e6;
 }
 
 @media (max-width: 760px) {
@@ -307,10 +304,6 @@ a:hover {
 
 .brand:hover {
   color: var(--text);
-}
-
-.brand__dot {
-  color: var(--accent);
 }
 
 .nav {
@@ -760,7 +753,7 @@ a:hover {
 
 .hero__copy {
   grid-column: var(--zone-main);
-  max-width: var(--measure);
+  min-width: 0;
 }
 
 .hero__affiliation {
@@ -789,7 +782,9 @@ a:hover {
   margin-top: 1.25rem;
 }
 
-/* Research interests, set large; each links to a project. */
+/* Research interests, set large; each links to a project.
+   With motion on, the script turns each one into a lane (see below); the
+   rules here are the plain list that is shown otherwise. */
 .lanes {
   margin-top: 2rem;
   font-family: var(--font-mono);
@@ -834,6 +829,111 @@ a:hover {
 .lanes a:focus-visible::after {
   opacity: 1;
   transform: none;
+}
+
+/* A lane: the interest repeated along a track that drifts sideways. Two
+   copies of the track lie on top of each other, one dim and one bright; the
+   bright one shows only inside a window, so words light up as they pass
+   through it. Each lane has its own window, direction, and speed. */
+.lanes .lane {
+  position: relative;
+  display: block;
+  height: 1.45em;
+  padding: 0;
+  overflow: hidden;
+  line-height: 1.45;
+  /* Words fade out at the ends of the lane instead of being cut off. */
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 0.4rem,
+    #000 calc(100% - 4rem),
+    transparent
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent,
+    #000 0.4rem,
+    #000 calc(100% - 4rem),
+    transparent
+  );
+}
+
+.lanes .lane::after {
+  content: none;
+}
+
+.lane__layer {
+  position: absolute;
+  inset: 0;
+}
+
+.lane__layer--dim {
+  color: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+.lane__layer--lit {
+  color: var(--accent);
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent var(--lit-a, 0%),
+    #000 var(--lit-b, 6%),
+    #000 var(--lit-c, 56%),
+    transparent var(--lit-d, 72%)
+  );
+  mask-image: linear-gradient(
+    90deg,
+    transparent var(--lit-a, 0%),
+    #000 var(--lit-b, 6%),
+    #000 var(--lit-c, 56%),
+    transparent var(--lit-d, 72%)
+  );
+}
+
+.lane__track {
+  display: flex;
+  width: max-content;
+}
+
+.lane__phrase {
+  flex: none;
+  padding-right: 2.5rem;
+  white-space: nowrap;
+}
+
+/* Where each lane is lit, and which way it runs. */
+.lanes li:nth-child(1) { --lit-a: 0%; --lit-b: 0%; --lit-c: 50%; --lit-d: 66%; }
+.lanes li:nth-child(2) { --lit-a: 14%; --lit-b: 26%; --lit-c: 76%; --lit-d: 92%; --lane-direction: reverse; }
+.lanes li:nth-child(3) { --lit-a: 0%; --lit-b: 0%; --lit-c: 60%; --lit-d: 76%; }
+.lanes li:nth-child(4) { --lit-a: 24%; --lit-b: 36%; --lit-c: 88%; --lit-d: 100%; --lane-direction: reverse; }
+.lanes li:nth-child(5) { --lit-a: 0%; --lit-b: 0%; --lit-c: 44%; --lit-d: 60%; }
+
+/* The track is two identical halves, so sliding it by half its width loops
+   without a seam. The script sets --lane-time from the track's real width. */
+.lane--running .lane__track {
+  animation: lane-drift var(--lane-time, 60s) linear infinite;
+  animation-direction: var(--lane-direction, normal);
+  will-change: transform;
+}
+
+/* A lane stops while it is pointed at or focused, and when it is off screen. */
+.lane:hover .lane__track,
+.lane:focus-visible .lane__track,
+.lanes--resting .lane__track {
+  animation-play-state: paused;
+}
+
+.lane:hover .lane__layer--lit,
+.lane:focus-visible .lane__layer--lit {
+  color: var(--accent-strong);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+@keyframes lane-drift {
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 @media (max-width: 760px) {
@@ -906,62 +1006,130 @@ a:hover {
 }
 
 /* ==========================================================================
-   Education and experience
+   Education and experience, side by side
+   The two lists share one set of rows, so the first entries are the same
+   height, the second entries are the same height, and so on. If the lists
+   grow beyond three entries, raise --cv-rows to the longer list's length.
    ========================================================================== */
 
-.cv > li {
+.pair {
+  --cv-rows: 3;
   display: grid;
-  grid-template-columns: 8rem minmax(0, 1fr);
-  column-gap: 1.5rem;
-  align-items: start;
-  padding-block: 1.25rem;
-  border-top: 1px solid var(--rule-soft);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: auto repeat(var(--cv-rows), auto);
+  column-gap: clamp(1.5rem, 3vw, 2.5rem);
+  row-gap: 1rem;
 }
 
-.cv > li:first-child {
-  padding-top: 0;
-  border-top: 0;
+.pair__col {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: span calc(var(--cv-rows) + 1);
+  min-width: 0;
+}
+
+/* Inside a column the label is an ordinary row, not a cell of the page grid. */
+.pair .section__label {
+  position: static;
+  grid-column: auto;
+}
+
+.cv {
+  display: grid;
+  grid-template-rows: subgrid;
+  grid-row: 2 / span var(--cv-rows);
+  min-width: 0;
+}
+
+/* One entry: logo beside the name and dates, description underneath. */
+.cv > li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  align-items: center;
+  gap: 1rem 1.25rem;
+  padding: 1.25rem;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
 }
 
 /* Logos keep a white plate so dark marks stay legible on the dark page. */
 .cv__logo {
-  width: 4rem;
-  height: 4rem;
-  padding: 6px;
+  width: 5rem;
+  height: 5rem;
+  padding: 7px;
   object-fit: contain;
   background: #fff;
   border: 1px solid var(--rule);
-  border-radius: 4px;
+  border-radius: 6px;
 }
 
 .cv__logo--wide {
-  width: 8rem;
+  width: 10rem;
 }
 
 .cv h3 {
   font-size: 1.125rem;
   font-weight: 500;
-  line-height: 1.4;
+  line-height: 1.35;
   color: var(--text);
 }
 
 .cv__date {
-  margin-top: 0.15rem;
+  margin-top: 0.3rem;
   font-family: var(--font-mono);
   font-size: 0.8125rem;
   color: var(--accent);
 }
 
 .cv__text {
-  max-width: 34rem;
-  margin-top: 0.5rem;
+  grid-column: 1 / -1;
 }
 
-/* On a phone the logo sits above its entry, so it can stay full size. */
-@media (max-width: 520px) {
+/* Narrower columns: the logo moves above the name so the name has room. */
+@media (max-width: 1040px) {
   .cv > li {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 0.75rem;
+    justify-items: start;
+  }
+}
+
+/* Phones: one list after the other. */
+@media (max-width: 760px) {
+  .pair {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .pair__col,
+  .cv {
+    grid-template-rows: none;
+    grid-row: auto;
+    row-gap: 1rem;
+  }
+
+  .pair__col + .pair__col {
+    margin-top: 2rem;
+  }
+
+  .cv > li {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .cv__logo {
+    width: 4rem;
+    height: 4rem;
+  }
+
+  .cv__logo--wide {
+    width: 8rem;
+  }
+}
+
+@media (max-width: 440px) {
+  .cv > li {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: start;
   }
 }
 
@@ -1322,6 +1490,19 @@ a:hover {
   .rows > li:hover::before {
     opacity: 1;
   }
+
+  .cv > li::before {
+    inset: 0;
+    border-radius: 5px;
+  }
+
+  .cv > li {
+    transition: border-color 0.3s ease;
+  }
+
+  .cv > li:hover {
+    border-color: color-mix(in srgb, var(--accent) 55%, var(--rule));
+  }
 }
 
 /* ==========================================================================
@@ -1497,39 +1678,6 @@ a:hover {
     opacity: 0;
     filter: blur(10px);
     transform: translateY(0.2em);
-  }
-}
-
-/* A band of light crosses each research interest in turn. */
-.motion .lanes a {
-  background: linear-gradient(
-      100deg,
-      var(--accent) 0%,
-      var(--accent) 42%,
-      var(--lane-light) 50%,
-      var(--accent) 58%,
-      var(--accent) 100%
-    )
-    100% 0 / 300% 100%;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: lane-light 7s linear infinite;
-  animation-delay: calc(1.6s + var(--i, 0) * 0.55s);
-}
-
-.motion .lanes a:hover,
-.motion .lanes a:focus-visible {
-  -webkit-text-fill-color: currentColor;
-}
-
-@keyframes lane-light {
-  0% {
-    background-position: 100% 0;
-  }
-  35%,
-  100% {
-    background-position: 0% 0;
   }
 }
 

@@ -38,7 +38,7 @@
       }
     </script>
     <meta name="theme-color" content="#101113" />
-    <link rel="icon" href="assets/img/favicon.png?v=7" />
+    <link rel="icon" href="assets/img/favicon.png?v=9" />
     <link
       rel="preload"
       href="assets/fonts/geist-latin.woff2"
@@ -54,18 +54,14 @@
       crossorigin
     />
     <script src="assets/js/boot.js?v=1"></script>
-    <link rel="stylesheet" href="assets/css/style.css?v=12" />
+    <link rel="stylesheet" href="assets/css/style.css?v=14" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
 
     <header class="site-header">
       <div class="shell site-header__inner">
-        <a class="brand" href="index.html"
-          >Shivanshu Tripathi<span class="brand__dot" aria-hidden="true"
-            >.</span
-          ></a
-        >
+        <a class="brand" href="index.html">Shivanshu Tripathi</a>
         <nav class="nav" aria-label="Main">
           <a href="index.html" aria-current="page">About</a>
           <a href="research.html">Research</a>
@@ -84,7 +80,7 @@
           <div class="portrait-frame">
             <img
               class="portrait"
-              src="assets/img/portrait.jpg?v=7"
+              src="assets/img/portrait.jpg?v=9"
               alt="Portrait of Shivanshu Tripathi"
               width="600"
               height="750"
@@ -162,118 +158,122 @@
         </div>
       </section>
 
-      <section class="shell grid section" aria-labelledby="education-heading">
-        <h2 class="section__label" id="education-heading">Education</h2>
-        <ul class="section__body cv">
-          <li>
-            <img
-              class="cv__logo"
-              src="assets/img/logos/ucr.svg"
-              alt="University of California, Riverside seal"
-              width="64"
-              height="64"
-            />
-            <div>
-              <h3>University of California, Riverside</h3>
-              <p class="cv__date">2022 &ndash; 2027</p>
-              <p class="cv__text">
-                Ph.D. and M.S. in Electrical and Computer Engineering.
-              </p>
-            </div>
-          </li>
-          <li>
-            <img
-              class="cv__logo"
-              src="assets/img/logos/iitj.svg"
-              alt="Indian Institute of Technology Jodhpur logo"
-              width="64"
-              height="64"
-              loading="lazy"
-            />
-            <div>
-              <h3>Indian Institute of Technology Jodhpur</h3>
-              <p class="cv__date">2020 &ndash; 2022</p>
-              <p class="cv__text">
-                M.Tech. in Electrical Engineering, Cyber Physical Systems.
-              </p>
-            </div>
-          </li>
-          <li>
-            <img
-              class="cv__logo"
-              src="assets/img/logos/nits.png"
-              alt="National Institute of Technology Srinagar logo"
-              width="64"
-              height="64"
-              loading="lazy"
-            />
-            <div>
-              <h3>National Institute of Technology Srinagar</h3>
-              <p class="cv__date">2016 &ndash; 2020</p>
-              <p class="cv__text">B.Tech. in Electrical Engineering.</p>
-            </div>
-          </li>
-        </ul>
-      </section>
+      <section class="shell section" aria-label="Education and experience">
+        <div class="pair">
+          <div class="pair__col">
+            <h2 class="section__label" id="education-heading">Education</h2>
+            <ul class="cv" aria-labelledby="education-heading">
+              <li>
+                <img
+                  class="cv__logo"
+                  src="assets/img/logos/ucr.svg"
+                  alt="University of California, Riverside seal"
+                  width="64"
+                  height="64"
+                />
+                <div class="cv__head">
+                  <h3>University of California, Riverside</h3>
+                  <p class="cv__date">2022 &ndash; 2027</p>
+                </div>
+                <p class="cv__text">
+                  Ph.D. and M.S. in Electrical and Computer Engineering.
+                </p>
+              </li>
+              <li>
+                <img
+                  class="cv__logo"
+                  src="assets/img/logos/iitj.svg"
+                  alt="Indian Institute of Technology Jodhpur logo"
+                  width="64"
+                  height="64"
+                  loading="lazy"
+                />
+                <div class="cv__head">
+                  <h3>Indian Institute of Technology Jodhpur</h3>
+                  <p class="cv__date">2020 &ndash; 2022</p>
+                </div>
+                <p class="cv__text">
+                  M.Tech. in Electrical Engineering, Cyber Physical Systems.
+                </p>
+              </li>
+              <li>
+                <img
+                  class="cv__logo"
+                  src="assets/img/logos/nits.png"
+                  alt="National Institute of Technology Srinagar logo"
+                  width="64"
+                  height="64"
+                  loading="lazy"
+                />
+                <div class="cv__head">
+                  <h3>National Institute of Technology Srinagar</h3>
+                  <p class="cv__date">2016 &ndash; 2020</p>
+                </div>
+                <p class="cv__text">B.Tech. in Electrical Engineering.</p>
+              </li>
+            </ul>
+          </div>
 
-      <section class="shell grid section" aria-labelledby="experience-heading">
-        <h2 class="section__label" id="experience-heading">Experience</h2>
-        <ul class="section__body cv">
-          <li>
-            <img
-              class="cv__logo cv__logo--wide"
-              src="assets/img/logos/nlr.svg"
-              alt="National Laboratory of the Rockies logo"
-              width="128"
-              height="64"
-              loading="lazy"
-            />
-            <div>
-              <h3>National Laboratory of the Rockies</h3>
-              <p class="cv__date">Jun &ndash; Sep 2026</p>
-              <p class="cv__text">
-                Graduate research intern with Dr. Fei Ding in Golden, CO, on
-                foundation models and AI agents for power systems.
-              </p>
-            </div>
-          </li>
-          <li>
-            <img
-              class="cv__logo cv__logo--wide"
-              src="assets/img/logos/pnnl.jpg"
-              alt="Pacific Northwest National Laboratory logo"
-              width="128"
-              height="64"
-              loading="lazy"
-            />
-            <div>
-              <h3>Pacific Northwest National Laboratory</h3>
-              <p class="cv__date">Nov 2025 &ndash; Mar 2026</p>
-              <p class="cv__text">
-                Graduate research intern with Dr. Kaveri Mahapatra in Richland,
-                WA, developing AI agents for power systems.
-              </p>
-            </div>
-          </li>
-          <li>
-            <img
-              class="cv__logo cv__logo--wide"
-              src="assets/img/logos/dot.svg"
-              alt="Ministry of Communications, Government of India emblem"
-              width="128"
-              height="64"
-              loading="lazy"
-            />
-            <div>
-              <h3>Department of Telecommunications</h3>
-              <p class="cv__date">May &ndash; Aug 2022</p>
-              <p class="cv__text">
-                Research associate, Department of Telecommunications,
-                Government of India.
-              </p>
-            </div>
-          </li>
-        </ul>
+          <div class="pair__col">
+            <h2 class="section__label" id="experience-heading">Experience</h2>
+            <ul class="cv" aria-labelledby="experience-heading">
+              <li>
+                <img
+                  class="cv__logo cv__logo--wide"
+                  src="assets/img/logos/nlr.svg"
+                  alt="National Laboratory of the Rockies logo"
+                  width="128"
+                  height="64"
+                  loading="lazy"
+                />
+                <div class="cv__head">
+                  <h3>National Laboratory of the Rockies</h3>
+                  <p class="cv__date">Jun &ndash; Sep 2026</p>
+                </div>
+                <p class="cv__text">
+                  Graduate research intern with Dr. Fei Ding in Golden, CO, on
+                  foundation models and AI agents for power systems.
+                </p>
+              </li>
+              <li>
+                <img
+                  class="cv__logo cv__logo--wide"
+                  src="assets/img/logos/pnnl.jpg"
+                  alt="Pacific Northwest National Laboratory logo"
+                  width="128"
+                  height="64"
+                  loading="lazy"
+                />
+                <div class="cv__head">
+                  <h3>Pacific Northwest National Laboratory</h3>
+                  <p class="cv__date">Nov 2025 &ndash; Mar 2026</p>
+                </div>
+                <p class="cv__text">
+                  Graduate research intern with Dr. Kaveri Mahapatra in Richland,
+                  WA, developing AI agents for power systems.
+                </p>
+              </li>
+              <li>
+                <img
+                  class="cv__logo cv__logo--wide"
+                  src="assets/img/logos/dot.svg"
+                  alt="Ministry of Communications, Government of India emblem"
+                  width="128"
+                  height="64"
+                  loading="lazy"
+                />
+                <div class="cv__head">
+                  <h3>Department of Telecommunications</h3>
+                  <p class="cv__date">May &ndash; Aug 2022</p>
+                </div>
+                <p class="cv__text">
+                  Research associate, Department of Telecommunications,
+                  Government of India.
+                </p>
+              </li>
+            </ul>
+          </div>
+        </div>
       </section>
 
       <section class="shell grid section" aria-labelledby="news-heading">
@@ -659,6 +659,6 @@
       </nav>
     </footer>
 
-    <script src="assets/js/main.js?v=6"></script>
+    <script src="assets/js/main.js?v=7"></script>
   </body>
 </html>
