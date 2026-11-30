@@ -121,10 +121,10 @@ git push
   `assets/js/main.js`, and where each lane is lit is set per line in
   `assets/css/style.css`.
 - **New affiliation**: add the logo to `assets/img/logos/`, then copy an
-  existing `<li>` in the Education or Experience list in `index.html`. Use
-  `class="cv__logo"` for a square logo and
-  `class="cv__logo cv__logo--wide"` for a horizontal wordmark, otherwise the
-  wordmark shrinks to fit a square and becomes unreadable. The two lists sit
+  existing `<li>` in the Education or Experience list in `index.html`. Every
+  logo uses `class="cv__logo cv__logo--wide"`, a plate twice as wide as it is
+  tall, so both lists line up; a square seal is centred in it. Plain
+  `class="cv__logo"` gives a square plate instead. The two lists sit
   side by side and share their rows, so paired entries are the same height;
   if either list grows past three entries, raise `--cv-rows` on `.pair` in
   `assets/css/style.css` to the longer list's length.
@@ -141,6 +141,12 @@ Wikipedia. They are trademarks of their owners, used here only to identify
 where I studied and worked. The Department of Telecommunications entry uses
 the emblem of its parent Ministry of Communications, since the department has
 no separate mark.
+
+The Education plates are wide versions. `ucr-wide.svg` is the university's
+horizontal logo from Wikimedia Commons. `iitj-wide.png` and `nits-wide.png`
+are not official artwork: I set each institute's seal beside its short name,
+because neither publishes a wide logo that fits the plate. The plain seals
+(`ucr.svg`, `iitj.svg`, `nits.png`) are kept alongside.
 
 ## Fonts
 
