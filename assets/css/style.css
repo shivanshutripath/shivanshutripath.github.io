@@ -41,16 +41,18 @@
   --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Consolas,
     monospace;
 
-  --bg: #101113;
-  --surface: #181a1d;
+  /* A dimmed slate rather than near-black; the text colours are lifted a
+     little to keep their contrast against it. */
+  --bg: #1e2228;
+  --surface: #272b32;
   --text: #eeeef0;
-  --muted: #b0b4ba;
-  --faint: #8a8f97;
+  --muted: #b8bcc3;
+  --faint: #989da6;
   --accent: #7fa1d0;
   --accent-strong: #a9c3e6;
   --on-accent: #0e1013;
-  --rule: #2c3035;
-  --rule-soft: #212427;
+  --rule: #3b4048;
+  --rule-soft: #2f333a;
   /* The band of light that crosses the research interests on the home page. */
   --sheen: #ffffff;
 
@@ -916,7 +918,7 @@ a:hover {
 
 /* ==========================================================================
    Rows: a short key on the left, text on the right
-   Used for news, talks, service, and tools.
+   Used for talks, service, and tools on the research page.
    ========================================================================== */
 
 .rows > li {
@@ -954,6 +956,58 @@ a:hover {
 @media (max-width: 520px) {
   .rows > li {
     grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* ==========================================================================
+   News: the date sits in the left column and the text in the right, on the
+   same column lines as the rest of the page, so a row uses the full width.
+   ========================================================================== */
+
+.news {
+  margin-top: 1.5rem;
+}
+
+.news > li {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: var(--column-gap);
+  align-items: baseline;
+  padding-block: 0.9rem;
+  border-top: 1px solid var(--rule-soft);
+}
+
+.news > li:first-child {
+  padding-top: 0;
+  border-top: 0;
+}
+
+.news time {
+  grid-column: var(--zone-side);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.news p {
+  grid-column: var(--zone-main);
+}
+
+/* The "show all" button lines up with the text column: four columns and
+   four gaps in from the left edge. */
+.news + .more-button {
+  margin-left: calc((100% + var(--column-gap)) / 3);
+}
+
+@media (max-width: 760px) {
+  .news > li {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 0.15rem;
+  }
+
+  .news + .more-button {
+    margin-left: 0;
   }
 }
 
@@ -1331,7 +1385,7 @@ a:hover {
 }
 
 .fig--diagram {
-  filter: invert(0.9) hue-rotate(180deg) saturate(1.2);
+  filter: invert(0.84) hue-rotate(180deg) saturate(1.3);
 }
 
 :root[data-theme="light"] .fig--diagram {
@@ -1411,7 +1465,8 @@ a:hover {
 .pub,
 .work,
 .cv > li,
-.rows > li {
+.rows > li,
+.news > li {
   position: relative;
   isolation: isolate;
 }
@@ -1421,6 +1476,7 @@ a:hover {
   .work::before,
   .cv > li::before,
   .rows > li::before,
+  .news > li::before,
   .interests__list li::before {
     content: "";
     position: absolute;
@@ -1441,6 +1497,7 @@ a:hover {
   .work:hover::before,
   .cv > li:hover::before,
   .rows > li:hover::before,
+  .news > li:hover::before,
   .interests__list li:hover::before {
     opacity: 1;
   }

@@ -72,7 +72,7 @@
       button.setAttribute("aria-label", "Switch to " + next + " theme");
       button.title = "Switch to " + next + " theme";
       if (themeColor) {
-        themeColor.content = current() === "dark" ? "#101113" : "#f8f8f6";
+        themeColor.content = current() === "dark" ? "#1e2228" : "#f8f8f6";
       }
     }
 
@@ -391,7 +391,8 @@
   run(function glow() {
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
-    const rows = ".pub, .work, .cv > li, .rows > li, .interests__list li";
+    const rows =
+      ".pub, .work, .cv > li, .rows > li, .news > li, .interests__list li";
     // The glow layer reaches 1rem beyond the row on each side.
     const overhang = parseFloat(getComputedStyle(root).fontSize) || 16;
     let latest = null;
