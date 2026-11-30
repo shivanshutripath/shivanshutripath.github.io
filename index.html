@@ -54,7 +54,7 @@
       crossorigin
     />
     <script src="assets/js/boot.js?v=1"></script>
-    <link rel="stylesheet" href="assets/css/style.css?v=14" />
+    <link rel="stylesheet" href="assets/css/style.css?v=16" />
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -139,17 +139,36 @@
             </p>
           </div>
 
-          <ul class="lanes" aria-label="Research interests">
-            <li>
-              <a href="research.html#online-optimization">Online optimization</a>
-            </li>
-            <li><a href="research.html#tool-augmented-llms">Agentic AI</a></li>
-            <li>
-              <a href="research.html#synchro-waveform">Physics-informed ML</a>
-            </li>
-            <li><a href="research.html#hybrid-surrogates">Scientific ML</a></li>
-            <li><a href="research.html#event-detection">Smart grids</a></li>
-          </ul>
+          <div class="interests">
+            <p class="label" id="interests-label">Research interests</p>
+            <ol class="interests__list" aria-labelledby="interests-label">
+              <li>
+                <a href="research.html#online-optimization"
+                  ><span class="interests__name">Online optimization</span></a
+                >
+              </li>
+              <li>
+                <a href="research.html#tool-augmented-llms"
+                  ><span class="interests__name">Agentic AI</span></a
+                >
+              </li>
+              <li>
+                <a href="research.html#synchro-waveform"
+                  ><span class="interests__name">Physics-informed ML</span></a
+                >
+              </li>
+              <li>
+                <a href="research.html#hybrid-surrogates"
+                  ><span class="interests__name">Scientific ML</span></a
+                >
+              </li>
+              <li>
+                <a href="research.html#event-detection"
+                  ><span class="interests__name">Smart grids</span></a
+                >
+              </li>
+            </ol>
+          </div>
 
           <div class="link-row">
             <a class="arrow-link" href="research.html">View research</a>
@@ -182,7 +201,7 @@
               <li>
                 <img
                   class="cv__logo cv__logo--wide"
-                  src="assets/img/logos/iitj-wide.png?v=2"
+                  src="assets/img/logos/iitj-wide.png?v=3"
                   alt="IIT Jodhpur seal and name"
                   width="128"
                   height="64"
@@ -199,7 +218,7 @@
               <li>
                 <img
                   class="cv__logo cv__logo--wide"
-                  src="assets/img/logos/nits-wide.png?v=2"
+                  src="assets/img/logos/nits-wide.png?v=3"
                   alt="NIT Srinagar seal and name"
                   width="128"
                   height="64"
@@ -659,6 +678,6 @@
       </nav>
     </footer>
 
-    <script src="assets/js/main.js?v=7"></script>
+    <script src="assets/js/main.js?v=9"></script>
   </body>
 </html>

@@ -386,75 +386,12 @@
   });
 
   // --------------------------------------------------------------------------
-  // Home: each research interest drifts across its own lane
-  // --------------------------------------------------------------------------
-  run(function lanes() {
-    if (!motion) return;
-
-    const list = document.querySelector(".lanes");
-    if (!list) return;
-
-    const copies = 12; // two halves of six, so the loop has no seam
-    const speeds = [22, 17, 25, 19, 23]; // pixels per second, lane by lane
-
-    const built = Array.from(list.querySelectorAll("a")).map(function (link) {
-      const phrase = link.textContent.trim();
-      // Assistive technology reads the interest once, not twelve times.
-      link.setAttribute("aria-label", phrase);
-      link.textContent = "";
-      link.classList.add("lane");
-
-      const tracks = ["dim", "lit"].map(function (kind) {
-        const layer = document.createElement("span");
-        layer.className = "lane__layer lane__layer--" + kind;
-        layer.setAttribute("aria-hidden", "true");
-        const track = document.createElement("span");
-        track.className = "lane__track";
-        for (let i = 0; i < copies; i += 1) {
-          const copy = document.createElement("span");
-          copy.className = "lane__phrase";
-          copy.textContent = phrase;
-          track.append(copy);
-        }
-        layer.append(track);
-        link.append(layer);
-        return track;
-      });
-
-      return { link: link, track: tracks[0] };
-    });
-
-    // Start once the fonts are in, so the speed is worked out from the real
-    // width of the text and both layers set off together.
-    let started = false;
-    function start() {
-      if (started) return;
-      started = true;
-      built.forEach(function (lane, index) {
-        const half = lane.track.scrollWidth / 2;
-        const seconds = half / speeds[index % speeds.length];
-        lane.link.style.setProperty("--lane-time", seconds.toFixed(1) + "s");
-        lane.link.classList.add("lane--running");
-      });
-    }
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(start);
-    setTimeout(start, 1500);
-
-    // No need to keep them moving while they are off screen.
-    if ("IntersectionObserver" in window) {
-      new IntersectionObserver(function (entries) {
-        list.classList.toggle("lanes--resting", !entries[0].isIntersecting);
-      }).observe(list);
-    }
-  });
-
-  // --------------------------------------------------------------------------
   // Rows light up under the pointer (the glow itself is in the stylesheet)
   // --------------------------------------------------------------------------
   run(function glow() {
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
 
-    const rows = ".pub, .work, .cv > li, .rows > li";
+    const rows = ".pub, .work, .cv > li, .rows > li, .interests__list li";
     // The glow layer reaches 1rem beyond the row on each side.
     const overhang = parseFloat(getComputedStyle(root).fontSize) || 16;
     let latest = null;

@@ -51,6 +51,8 @@
   --on-accent: #0e1013;
   --rule: #2c3035;
   --rule-soft: #212427;
+  /* The band of light that crosses the research interests on the home page. */
+  --sheen: #ffffff;
 
   --page-width: 72rem;
   --gutter: clamp(1.25rem, 5vw, 4rem);
@@ -78,6 +80,7 @@
   --on-accent: #ffffff;
   --rule: #d3d6db;
   --rule-soft: #e5e7ea;
+  --sheen: #8fb4e6;
 }
 
 @media (max-width: 760px) {
@@ -782,159 +785,108 @@ a:hover {
   margin-top: 1.25rem;
 }
 
-/* Research interests, set large; each links to a project.
-   With motion on, the script turns each one into a lane (see below); the
-   rules here are the plain list that is shown otherwise. */
-.lanes {
-  margin-top: 2rem;
-  font-family: var(--font-mono);
-  font-size: clamp(1.25rem, 2.3vw, 1.75rem);
-  line-height: 1.3;
-  letter-spacing: -0.02em;
+/* Research interests: a numbered index. Each row is one link to a project,
+   with its number on the left and an arrow on the right, so the list runs
+   the full width of the column. */
+.interests {
+  margin-top: 2.25rem;
 }
 
-.lanes li:nth-child(1) { --i: 0; }
-.lanes li:nth-child(2) { --i: 1; }
-.lanes li:nth-child(3) { --i: 2; }
-.lanes li:nth-child(4) { --i: 3; }
-.lanes li:nth-child(5) { --i: 4; }
+.interests__list {
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--rule);
+  counter-reset: interest;
+}
 
-.lanes a {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding-block: 0.12em;
+.interests__list li {
+  position: relative;
+  isolation: isolate;
+  border-bottom: 1px solid var(--rule);
+  counter-increment: interest;
+}
+
+.interests__list li:nth-child(1) { --i: 0; }
+.interests__list li:nth-child(2) { --i: 1; }
+.interests__list li:nth-child(3) { --i: 2; }
+.interests__list li:nth-child(4) { --i: 3; }
+.interests__list li:nth-child(5) { --i: 4; }
+
+.interests__list a {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: 0.75rem;
+  padding: 0.7rem 0.4rem 0.75rem 0;
   color: var(--accent);
   text-decoration: none;
 }
 
-.lanes a::after {
+/* The number is drawn by the stylesheet, so it is never copied or read out. */
+.interests__list a::before {
+  content: counter(interest, decimal-leading-zero);
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  letter-spacing: 0.04em;
+  color: var(--faint);
+}
+
+.interests__name {
+  font-family: var(--font-serif);
+  font-optical-sizing: none;
+  font-variation-settings: "opsz" 24;
+  font-size: clamp(1.5rem, 2.6vw, 2.05rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.interests__list a::after {
   content: "";
-  width: 0.8em;
-  height: 0.8em;
-  background: var(--accent-strong);
+  align-self: center;
+  width: 1.3rem;
+  height: 1.3rem;
+  background: currentColor;
   --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12h16M14 6l6 6-6 6'/%3E%3C/svg%3E");
   -webkit-mask: var(--icon) center / contain no-repeat;
   mask: var(--icon) center / contain no-repeat;
-  opacity: 0;
-  transform: translateX(-0.4em);
+  opacity: 0.55;
 }
 
-.lanes a:hover,
-.lanes a:focus-visible {
+/* On hover the row brightens, its arrow steps forward, and a line in the
+   accent colour runs along the rule beneath it. */
+.interests__list a:hover,
+.interests__list a:focus-visible {
   color: var(--accent-strong);
 }
 
-.lanes a:hover::after,
-.lanes a:focus-visible::after {
-  opacity: 1;
-  transform: none;
-}
-
-/* A lane: the interest repeated along a track that drifts sideways. Two
-   copies of the track lie on top of each other, one dim and one bright; the
-   bright one shows only inside a window, so words light up as they pass
-   through it. Each lane has its own window, direction, and speed. */
-.lanes .lane {
-  position: relative;
-  display: block;
-  height: 1.45em;
-  padding: 0;
-  overflow: hidden;
-  line-height: 1.45;
-  /* Words fade out at the ends of the lane instead of being cut off. */
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent,
-    #000 0.4rem,
-    #000 calc(100% - 4rem),
-    transparent
-  );
-  mask-image: linear-gradient(
-    90deg,
-    transparent,
-    #000 0.4rem,
-    #000 calc(100% - 4rem),
-    transparent
-  );
-}
-
-.lanes .lane::after {
-  content: none;
-}
-
-.lane__layer {
-  position: absolute;
-  inset: 0;
-}
-
-.lane__layer--dim {
-  color: color-mix(in srgb, var(--accent) 30%, transparent);
-}
-
-.lane__layer--lit {
+.interests__list a:hover::before,
+.interests__list a:focus-visible::before {
   color: var(--accent);
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent var(--lit-a, 0%),
-    #000 var(--lit-b, 6%),
-    #000 var(--lit-c, 56%),
-    transparent var(--lit-d, 72%)
-  );
-  mask-image: linear-gradient(
-    90deg,
-    transparent var(--lit-a, 0%),
-    #000 var(--lit-b, 6%),
-    #000 var(--lit-c, 56%),
-    transparent var(--lit-d, 72%)
-  );
 }
 
-.lane__track {
-  display: flex;
-  width: max-content;
+.interests__list a:hover::after,
+.interests__list a:focus-visible::after {
+  opacity: 1;
+  transform: translateX(0.35rem);
 }
 
-.lane__phrase {
-  flex: none;
-  padding-right: 2.5rem;
-  white-space: nowrap;
+.interests__list li::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  pointer-events: none;
 }
 
-/* Where each lane is lit, and which way it runs. */
-.lanes li:nth-child(1) { --lit-a: 0%; --lit-b: 0%; --lit-c: 50%; --lit-d: 66%; }
-.lanes li:nth-child(2) { --lit-a: 14%; --lit-b: 26%; --lit-c: 76%; --lit-d: 92%; --lane-direction: reverse; }
-.lanes li:nth-child(3) { --lit-a: 0%; --lit-b: 0%; --lit-c: 60%; --lit-d: 76%; }
-.lanes li:nth-child(4) { --lit-a: 24%; --lit-b: 36%; --lit-c: 88%; --lit-d: 100%; --lane-direction: reverse; }
-.lanes li:nth-child(5) { --lit-a: 0%; --lit-b: 0%; --lit-c: 44%; --lit-d: 60%; }
-
-/* The track is two identical halves, so sliding it by half its width loops
-   without a seam. The script sets --lane-time from the track's real width. */
-.lane--running .lane__track {
-  animation: lane-drift var(--lane-time, 60s) linear infinite;
-  animation-direction: var(--lane-direction, normal);
-  will-change: transform;
+.interests__list li:hover::after,
+.interests__list li:focus-within::after {
+  transform: scaleX(1);
 }
 
-/* A lane stops while it is pointed at or focused, and when it is off screen. */
-.lane:hover .lane__track,
-.lane:focus-visible .lane__track,
-.lanes--resting .lane__track {
-  animation-play-state: paused;
-}
-
-.lane:hover .lane__layer--lit,
-.lane:focus-visible .lane__layer--lit {
-  color: var(--accent-strong);
-  -webkit-mask-image: none;
-  mask-image: none;
-}
-
-@keyframes lane-drift {
-  to {
-    transform: translateX(-50%);
-  }
-}
 
 @media (max-width: 760px) {
   .hero__identity {
@@ -957,8 +909,8 @@ a:hover {
     grid-column: 1 / -1;
   }
 
-  .lanes {
-    margin-top: 1.5rem;
+  .interests {
+    margin-top: 1.75rem;
   }
 }
 
@@ -1468,7 +1420,8 @@ a:hover {
   .pub::before,
   .work::before,
   .cv > li::before,
-  .rows > li::before {
+  .rows > li::before,
+  .interests__list li::before {
     content: "";
     position: absolute;
     inset: 0 -1rem;
@@ -1487,7 +1440,8 @@ a:hover {
   .pub:hover::before,
   .work:hover::before,
   .cv > li:hover::before,
-  .rows > li:hover::before {
+  .rows > li:hover::before,
+  .interests__list li:hover::before {
     opacity: 1;
   }
 
@@ -1633,9 +1587,42 @@ a:hover {
 .hero__copy > :nth-child(4) { --i: 5; }
 .hero__copy > :nth-child(5) { --i: 7; }
 
-.motion .lanes li {
+.motion .interests__list li {
   animation: rise 0.7s var(--ease-out) both;
   animation-delay: calc(0.75s + var(--i, 0) * 0.08s);
+}
+
+/* Now and then a band of light crosses each interest, one row after another. */
+.motion .interests__name {
+  background: linear-gradient(
+      100deg,
+      var(--accent) 0%,
+      var(--accent) 40%,
+      var(--sheen) 50%,
+      var(--accent) 60%,
+      var(--accent) 100%
+    )
+    100% 0 / 300% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: sheen 11s linear infinite;
+  animation-delay: calc(2.2s + var(--i, 0) * 0.9s);
+}
+
+.motion .interests__list a:hover .interests__name,
+.motion .interests__list a:focus-visible .interests__name {
+  -webkit-text-fill-color: currentColor;
+}
+
+@keyframes sheen {
+  0% {
+    background-position: 100% 0;
+  }
+  24%,
+  100% {
+    background-position: 0% 0;
+  }
 }
 
 /* Inner pages: the title comes into focus, the first line is typed. */
@@ -1698,8 +1685,17 @@ a:hover {
   transition: opacity 0.18s ease, transform 0.25s var(--ease-out);
 }
 
-.motion .lanes a::after {
-  transition: opacity 0.2s ease, transform 0.3s var(--ease-out);
+.motion .interests__list a,
+.motion .interests__list a::before {
+  transition: color 0.2s ease;
+}
+
+.motion .interests__list a::after {
+  transition: opacity 0.2s ease, transform 0.35s var(--ease-out);
+}
+
+.motion .interests__list li::after {
+  transition: transform 0.5s var(--ease-out);
 }
 
 .motion .work__figure img,

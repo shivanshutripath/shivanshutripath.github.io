@@ -114,12 +114,10 @@ git push
   figure shows.
 - **New project**: add an `<article class="project" id="...">` in
   `research.html` and a link to that `id` in the `.index` list beside it.
-- **Research interests on the homepage**: the large moving lines under the
-  introduction are the `.lanes` list in `index.html`; each links to a project
-  `id` on the research page. Write each interest once; the script repeats it
-  along its lane. The speeds are at the top of the "lanes" block in
-  `assets/js/main.js`, and where each lane is lit is set per line in
-  `assets/css/style.css`.
+- **Research interests on the homepage**: the numbered list under the
+  introduction is the `.interests__list` in `index.html`; each row links to a
+  project `id` on the research page. The numbers and arrows are drawn by the
+  stylesheet, so a row needs only its link and name.
 - **New affiliation**: add the logo to `assets/img/logos/`, then copy an
   existing `<li>` in the Education or Experience list in `index.html`. Every
   logo uses `class="cv__logo cv__logo--wide"`, a plate twice as wide as it is
@@ -144,8 +142,8 @@ no separate mark.
 
 The Education plates are wide versions. `ucr-wide.svg` is the university's
 horizontal logo from Wikimedia Commons. `iitj-wide.png` and `nits-wide.png`
-are not official artwork: I set each institute's seal beside its short name,
-because neither publishes a wide logo that fits the plate. The plain seals
+are not official artwork: I set each institute's seal beside its short name
+in bold capitals, because neither publishes a wide logo that fits the plate. The plain seals
 (`ucr.svg`, `iitj.svg`, `nits.png`) are kept alongside.
 
 ## Fonts
